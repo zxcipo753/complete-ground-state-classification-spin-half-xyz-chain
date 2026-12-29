@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results or the accompanying verification program."
+type: software
+title: "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain"
+version: "1.0.0"
+date-released: "2026-12-30"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain"
+license: CC-BY-4.0
+keywords:
+  - quantum spin chains
+  - XYZ model
+  - XXZ model
+  - ground states
+  - GNS spectral gap
+  - transfer matrices
+  - kink states
+preferred-citation:
+  type: article
+  title: "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain"
+  year: 2026
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  url: "https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain"
