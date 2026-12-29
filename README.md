@@ -1,7 +1,7 @@
 # Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
-December 30, 2026 · [Repository](https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain) · [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+December 30, 2026 · v1.0.1 · [Repository](https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain) · [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff)
 
@@ -33,7 +33,9 @@ At zero coupling every state qualifies and there is no positive spectrum. Sectio
 - Section 11 treats $J_x=J_y=J>0$ and $-1\leq J_z/J<1$, including the known free point. The proof allows arbitrary local competitors, including charged and nonperiodic ones. It gives no rate for finite windows and no tent response bound.
 - Section 12 proves stability of the ordered bulk phases and a positive lower bound on their gaps under small symmetric perturbations of fixed range on compact interior sets. It leaves possible perturbed interface states open.
 
-The critical argument uses the positive-weight arrow theorem of [Peng and Wu](https://doi.org/10.5281/zenodo.25766307), the [square-lattice random-cluster continuity theorem](https://doi.org/10.1007/s00220-016-2759-8) at the zero-weight endpoint, and [universal recovery for partial trace](https://doi.org/10.1007/s00023-018-0716-0).
+For $-1<u=J_z/J<1$ the only result imported from [Peng and Wu, #322 v1.0.2](https://doi.org/10.5281/zenodo.25769011) is uniqueness of the full-plane arrow Gibbs law at positive critical weights, with no symmetry assumption (opening Theorem, item 1). Section 11.2 obtains the row norm lower bound directly from finite elliptic matrices. Sections 11.3 and 11.4 use arrow uniqueness to identify a conditioned row and to prove purity. The zero-weight endpoint $u=-1$ uses the [square-lattice random-cluster continuity theorem](https://doi.org/10.1007/s00220-016-2759-8).
+
+[Li and Zou, Lemmas XI.9–XI.10](https://arxiv.org/abs/2611.06528) give a quantitative exact-marginal construction. [Section 8.3 of *Periodic gaps, bulk uniqueness and boundary stability in quantum spin chains*](https://github.com/LUOLINGc325/EDGE-Public/blob/e3abadc15d8c68c79dcc1ee24cc76395e9fd575a/papers/spin-one-bulk-uniqueness/paper.md) applies it to two buffers under a uniform periodic gap. Section 11.5 gives an independent vectorization argument and uses [universal recovery for partial trace](https://doi.org/10.1007/s00023-018-0716-0) to handle arbitrary locally stable states without assuming a gap or translation invariance.
 
 ## Reproduction
 
@@ -44,15 +46,17 @@ tectonic main.tex
 OMP_NUM_THREADS=1 python3 -I -B verify.py
 ~~~
 
-For a copy of the distributed files, run the checksum command before rebuilding. A fresh PDF can differ in its build metadata.
+If the distribution includes `SHA256SUMS.txt`, check the files before rebuilding. A fresh PDF can differ in its build metadata.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-The exact tests cover 16 derivative and shift identities, 64 commutators, eight torus rotations, the kink projectors, the endpoint flux, 4,088 move-orbit labels, and both eliminations on 36 vector recurrences. They also test local column cancellation, matched joins, a filter identity and four noncommuting marginal corrections. The loop test enumerates all turn assignments on the $2\times4$ and $4\times4$ tori. The latter gives genus counts 45,107 and 20,429 and a signed-loop sum of 573,696.
+Given the local first derivatives in units of $b$, the program checks the shift-removed insertion identity for $H_{N,p}+NI$ exactly in 16 cases. The other exact checks cover 64 commutators, eight torus rotations, the midpoint gauge at both vertex parities, the kink projectors, the endpoint flux, 4,088 move-orbit labels and both eliminations on 36 vector recurrences. The loop test enumerates all turn assignments on the $2\times4$ and $4\times4$ tori. The latter gives genus counts 45,107 and 20,429 and a signed-loop sum of 573,696.
 
-Floating-point tests cover 672 height columns, elliptic addition and reflection, 144 scale comparisons, the free-line normalization, three values of the critical pressure derivative and the periodic kernel. The program checks finite examples. The infinite-volume classification, the analytic estimates and the spectral limits are proved in the paper.
+The program checks signed cancellation for singleton columns, their guards and residual support, shifted seams, matched joins and a filter identity. It checks the correction marginals for four real noncommuting pairs, a complex pair and a zero-mass case. For the complex pair it also verifies that using $D$ in place of $D^{\mathsf T}$ gives the wrong copy marginal.
+
+The program separately tests the bulk energy from $F'(0)$ by numerical quadrature at $u=-1,0,-1/2$. Other floating-point tests cover 672 height columns, elliptic addition and reflection, 144 scale comparisons, the free-line normalization and the periodic kernel. The program checks finite examples. The infinite-volume classification, the analytic estimates and the spectral limits are proved in the paper.
 
 ## License
 

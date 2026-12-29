@@ -108,8 +108,8 @@ def spin_energy(n, u, p):
 
 
 def swap_jet(n, u, p):
-    # Differentiate before tracing, at every possible insertion, units of b.
-    # Removes only the scalar e^{-F}. Normalized diagonal is 0 or -2.
+    # Insert the given local first derivatives in units of b, scaled by
+    # the denominator of u. The scalar e^{-F} is omitted throughout.
     d = u.denominator
     a = [[0]*(1 << n) for _ in range(1 << n)]
     for x in range(1 << n):
@@ -144,7 +144,7 @@ def ring_tests():
             for j in range(1 << n):
                 ht[j][j] += n*u.denominator
             check(mm(swap_jet(n, u, p), trp(s)) == scale(-1, ht),
-                  ("Hamiltonian and scalar", n, p, u))
+                  ("shift-removed insertion for H_{N,p} + N I", n, p, u))
             jets += 1
             for l, r in ((a, b), (a, trp(a)), (b, h), (a, s)):
                 check(mm(l, r) == mm(r, l), ("commuting rows", p, n, u))
@@ -153,13 +153,32 @@ def ring_tests():
             check(trace_power(row(4, g), 6) == trace_power(row(6, g), 4),
                   "rotation including non-symmetric row")
             rot += 1
-    print("exact: %d derivative/shift identities, %d commutators, %d rotations"
+    print("exact: %d shift-removed insertions for H_{N,p} + N I (given local "
+          "derivatives in units of b), %d commutators, %d rotations"
           % (jets, comm, rot))
 
 
 def gate_int(A, B, D, unit):
     return [[unit, 0, 0, A], [0, D, B, 0],
             [0, B, D, 0], [A, 0, 0, unit]]
+
+
+def midpoint_gauge():
+    # Both vertex parities, including the forbidden entries. A negative
+    # multiplier flips a bit in the order ++, +-, -+, --.
+    for r in (Q(1, 3), Q(1, 2), Q(3, 4)):
+        h = (1-r*r)/2
+        staggered = gate(h, h, r*r)
+        original = [[h, 0, 0, r*r], [0, h, 1, 0],
+                    [0, 1, h, 0], [r*r, 0, 0, h]]
+        check(2*h+r*r == 1, "critical equality")
+        for parity, left, down, right, up in product((0, 1), repeat=5):
+            other = 1-parity
+            col = 2*(left ^ parity)+(down ^ other)
+            row_index = 2*(right ^ other)+(up ^ parity)
+            check(staggered[2*right+up][2*left+down] == original[row_index][col],
+                  ("midpoint gauge", r, parity, left, down, right, up))
+    print("exact: staggered midpoint gauge for three positive critical tuples")
 
 
 def components(n, pairs):
@@ -251,23 +270,29 @@ def orbit_tests():
 
 
 def tightness_tests():
-    # Verify exact cancellation of constant-column creation terms on a ring.
-    # The tested sum is a one-site flip difference plus a nontrivial
-    # two-sided term compressed off constants. The guards also cover singleton J.
+    # The two summands flip j with amplitudes +Z_{j+1}Z_{j+2} and
+    # -Z_{j-1}Z_{j+1}. For each singleton hull and background sign
+    # there is exactly one changed word, so the column has one entry.
     for n in (5, 7, 9):
         for j in range(n):
             def spin(w, i):
                 return 1-2*bit(w, i % n)
+
+            def amplitudes(w):
+                return (spin(w, j+1)*spin(w, j+2), -spin(w, j-1)*spin(w, j+1))
+
+            columns = {1: amplitudes(0), -1: amplitudes((1 << n)-1)}
+            for sign, entries in columns.items():
+                check(all(entries) and sum(entries) == 0,
+                      ("signed constant column", n, j, sign))
             for w in range(1 << n):
-                # Z_{j+1} Z_{j+2} X_j and -Z_{j-1} Z_{j+1} X_j.
-                # Opposite constant columns for the same hull cancel.
                 for sign in (1, -1):
                     guard = spin(w, j-1) == sign
                     col = guard and spin(w, j) == sign
                     adj = guard and spin(w, j) == -sign
                     check(col+adj == int(guard), "column and adjoint")
-                for a, b in ((j+1, j+2), (j-1, j+1)):
-                    residual = spin(w, a)*spin(w, b)-1
+                for amp, const in zip(amplitudes(w), columns[spin(w, j-1)]):
+                    residual = amp-const
                     if residual:
                         for x in (w, w ^ (1 << j)):
                             check(len({spin(x, i) for i in range(j-2, j+3)}) == 2,
@@ -285,7 +310,8 @@ def tightness_tests():
             wc = sum(bit(both, i) ^ bit(both, (i+1) % (2*n)) for i in range(2*n))
             check(wc == 2*sum(bit(w, i) ^ bit(w, i+1) for i in range(n-1)),
                   "two joined copies")
-    print("exact: localized column cancellation, shifted seams, matched joins")
+    print("exact: signed singleton column cancellation, guards and residual "
+          "support, shifted seams, matched joins")
 
 
 def projection_tests():
@@ -338,15 +364,52 @@ def elimination():
 
 
 def correction_and_localization():
-    # Exact square roots of noncommuting input and target densities.
-    # The common limit d=diag(1,0) is singular. Check both residuals
-    # and the two marginals of the particular coupling in Section 11.5.
+    # Take R=d=diag(1,0) in Section 11.5. The real examples use fractions.
+    # The complex example uses only exactly representable dyadic entries.
+    projector = [[1, 0], [0, 0]]
+
     def minus(a, b):
         return [[x-y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
 
+    def adjoint(a):
+        return [[x.conjugate() for x in row] for row in trp(a)]
+
     def positive(a):
-        return (a[0][1] == a[1][0] and a[0][0] >= 0 and a[1][1] >= 0
-                and a[0][0]*a[1][1] >= a[0][1]**2)
+        u, v = a[0][0].real, a[1][1].real
+        return (a == adjoint(a) and u >= 0 and v >= 0
+                and u*v >= a[0][1].real**2+a[0][1].imag**2)
+
+    def check_coupling(st, ss, nonreal=False):
+        # st and ss are the two positive square roots.
+        tau, sigma = mm(st, st), mm(ss, ss)
+        x = mm(mm(ss, projector), st)
+        a = minus(sigma, mm(x, adjoint(x)))
+        d = minus(tau, mm(adjoint(x), x))
+        mass = (a[0][0]+a[1][1]).real
+        check(positive(a) and positive(d) and mass == d[0][0]+d[1][1],
+              "positive residuals")
+        vec = [z for row in x for z in row]
+        pure = [[z*w.conjugate() for w in vec] for z in vec]
+
+        def complete(copy_residual):
+            if not mass:
+                return pure
+            residual = scale(1/mass, kron(a, copy_residual))
+            return [[pure[i][j]+residual[i][j] for j in range(4)] for i in range(4)]
+
+        def copy_marginal(joint):
+            return [[sum(joint[2*t+i][2*t+j] for t in range(2))
+                     for j in range(2)] for i in range(2)]
+
+        joint = complete(trp(d))
+        for i, j in product(range(2), repeat=2):
+            check(sum(joint[2*i+t][2*j+t] for t in range(2)) == sigma[i][j],
+                  "target marginal")
+        check(copy_marginal(joint) == trp(tau), "transposed copy marginal")
+        if nonreal:
+            check(d != trp(d) and copy_marginal(complete(d)) != trp(tau),
+                  "untransposed D must give the wrong copy marginal")
+        return mass
 
     for n in (6, 13, 45, 100):
         r, s = Q(1, n), Q(2, n)
@@ -354,22 +417,14 @@ def correction_and_localization():
         st = [[(1-r*r)/(1+r*r), 0], [0, 2*r/(1+r*r)]]
         rot = [[c, -b], [b, c]]
         ss = mm(mm(rot, st), trp(rot))
-        tau, sigma = mm(st, st), mm(ss, ss)
-        x = mm(mm(ss, [[1, 0], [0, 0]]), st)
-        a = minus(sigma, mm(x, trp(x)))
-        d = minus(tau, mm(trp(x), x))
-        mass = a[0][0]+a[1][1]
-        check(positive(a) and positive(d) and mass == d[0][0]+d[1][1] > 0,
-              "positive residuals")
-        residual = scale(1/mass, kron(a, d))
-        joint = [[x[i//2][i % 2]*x[j//2][j % 2]+residual[i][j]
-                  for j in range(4)] for i in range(4)]
-        for i, j in product(range(2), repeat=2):
-            check(sum(joint[2*i+t][2*j+t] for t in range(2)) == sigma[i][j],
-                  "target marginal")
-            check(sum(joint[2*t+i][2*t+j] for t in range(2)) == tau[i][j],
-                  "copy marginal")
-        check(mass <= 24*r*r, "shrinking correction")
+        check(0 < check_coupling(st, ss) <= 24*r*r, "shrinking correction")
+    # The projector onto (1,i)/sqrt(2) is its own positive square root.
+    tau = [[0.5, -0.5j], [0.5j, 0.5]]
+    check(check_coupling(tau, projector, nonreal=True) == 0.5, "complex mass")
+    check(check_coupling(projector, projector) == 0, "zero residual mass")
+    print("exact: four real noncommuting pairs, complex copy transpose "
+          "and zero-mass correction")
+
     # The rational partition of unity corresponding to a diagonal filter.
     for n in (4, 6):
         h = spin_energy(n, Q(-1, 2), 0)
@@ -381,7 +436,7 @@ def correction_and_localization():
                 val = h[i][j]*(f[i]*f[j]+g[i]*g[j]-1)
                 check(2*val == -h[i][j]*((f[i]-f[j])**2+(g[i]-g[j])**2),
                       "double commutator")
-    print("exact: input correction for four noncommuting density pairs; filter identity")
+    print("exact: filter identity")
 
 
 def ell_E(t, P):
@@ -508,7 +563,7 @@ def critical_normalization():
             1 if j in (0, parts) else 4 if j % 2 else 2)
             for j in range(parts+1))
         near(-1-slope/b, expected, 3e-9)
-    print("numeric: bulk scalar at u=-1, u=0 and u=-1/2")
+    print("numeric: bulk energy from F'(0) by quadrature at u=-1, u=0 and u=-1/2")
 
 
 def auxiliary_test():
@@ -596,6 +651,7 @@ def torus_kernel_check():
 
 if __name__ == "__main__":
     ring_tests()
+    midpoint_gauge()
     loop_check(2, 4)
     loop_check(4, 4)
     orbit_tests()

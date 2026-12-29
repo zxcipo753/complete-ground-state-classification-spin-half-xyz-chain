@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint when using the results or the accompanying verification program."
 type: software
 title: "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - given-names: Qian

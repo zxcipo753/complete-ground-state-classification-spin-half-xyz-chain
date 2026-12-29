@@ -20,6 +20,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\id}{\mathrm{id}}
@@ -186,15 +187,28 @@ including an elementary exchangeability argument in the spirit of
 St{\o}rmer \cite{stormer}. The kink example on the first page is a
 specialization of these known results.
 
+On the easy-axis antiferromagnetic edge \(y=-x\), \(0<x<1\), the
+conventional XXZ anisotropy is \(\Delta=1/x>1\). Aizenman,
+Duminil-Copin and Warzel \cite[Proposition~1.3 and Theorem~1.4]{adw}
+constructed two infinite-chain limits exchanged by a one-site shift
+and proved N\'eel order. Here we show that exactly two pure locally
+stable states exist on that edge and determine the positive
+spectral threshold in each representation.
+
 Baxter's transfer matrices connect the eight-vertex model to the
 anisotropic Heisenberg chain \cite{baxter72,baxter73}. The polarization
 product goes back to Baxter and Kelland \cite{bk}, and the low-lying
 excitation formula to Johnson, Krinsky and McCoy \cite{jkm}.
+Sant'Ana \cite{santana} expresses the staggered magnetization in terms
+of the XYZ couplings. Xin, Cao, Yang and Wang \cite[Sections~3--4]{xin}
+use distributions of transfer zeros to compute thermodynamic excitation
+and boundary energies for periodic and twisted chains.
 Identifying the edge of the positive spectrum in a pure representation
-requires two implications. A lower estimate must hold on the full
-orthogonal complement of the kernel. For the reverse estimate a
-finite-volume excitation must be realizable to arbitrary precision by
-vectors in that representation. Appendix~\ref{sec:B} compares the units
+requires two implications. A lower estimate must cover every relevant
+spectral line and pass to the full orthogonal complement of the kernel.
+For the reverse estimate a finite-volume excitation must be
+realizable to arbitrary precision by
+local trials in that representation. Appendix~\ref{sec:B} compares the units
 with the formulas in \cite{eefr}.
 
 Sections~\ref{sec:4}--\ref{sec:7} turn the zeros of a transfer eigenvalue
@@ -207,10 +221,15 @@ the two types of trials on the line. The spectral projections and the
 comparison across a common boundary were also motivated by our
 hard-hexagon analysis \cite{hh}. No estimate for that model is needed.
 
-The elliptic construction and the common-cut argument develop the
-methods of Peng and Wu \cite[Parts I and II]{pw}. We include the row
-calculation in Appendix~\ref{sec:A} and the one-point argument in
-Section~\ref{sec:9}. The scalar pressure construction has antecedents in
+In the massive elliptic region our earlier paper \cite[Theorem~I.1
+and Section~I.5]{pw} already identified the two leading periodic lines
+and proved qualitative spectral separation. Its Proposition~II.1 and
+Sections~II.1--II.3 give the one-point product by comparing the two
+ends of a sweep on a common Schmidt space. We rederive the statements
+needed here in Sections~\ref{sec:4}--\ref{sec:6}, \ref{sec:9.2} and
+Appendix~\ref{sec:A}. The analysis here also gives the sharp thresholds
+and identifies the pure ground-state representations in which they
+occur. The scalar pressure construction has antecedents in
 Bai's calculation \cite{bai}. We give the derivation for both seams,
 including the spanning argument, without using a pressure formula from
 that calculation. We assume neither Bethe
@@ -222,7 +241,10 @@ Araki and Matsui \cite{am}. Their analysis also treats the anisotropic
 XY subcase obtained by setting one coupling to zero. Here the argument
 for the interacting points includes the free point.
 
-A related finite-ring question occurs in Pei's study of imaginary-time
+For the six-vertex strip, OpenAI \cite[Section~7, Lemmas~7.12--7.14]{oaistrip}
+uses a spin-one quotient in the inversion of two normalized rows and
+continues scalar eigenvalues across the edge. A related finite-ring
+question occurs in Pei's study of imaginary-time
 correlations \cite[Theorems~3 and 4]{pei}. For antiferromagnetic
 anisotropy \(0\le\Delta'\le1\), those statements concern the norm of a
 six-vertex row and the comparison of its eigenvalue ratios with
@@ -231,18 +253,33 @@ Section~\ref{sec:11.1} derives its own strip estimate throughout the
 critical face. The subsequent argument must also rule out a state
 whose energy excess is confined to a fixed neighborhood on the line.
 
-For \(-1<u<1\) we use the critical pressure
-normalization and the uniqueness of the strictly positive critical
-arrow law in \cite[Parts III and V]{pw}. At \(u=-1\) one weight is
+For \(-1<u<1\) the sole result we import from \cite{pw} is uniqueness
+of the full-plane arrow Gibbs law at strictly positive critical weights
+(opening Theorem, item~1). Section~\ref{sec:11.2} derives the required
+row normalization directly from finite elliptic matrices. At \(u=-1\) one weight is
 zero. We use the square-lattice random-cluster theorem of Duminil-Copin,
 Sidoravicius and Tassion \cite{dcst} and resolve the loop signs after
 conditioning. For related loop representations see \cite{adw}.
-The passage from a row law to a state on the full spin algebra and
-then to arbitrary exteriors occupies Sections~\ref{sec:11.3}--\ref{sec:11.5}.
-It uses universal recovery \cite{jrsww} and requires no susceptibility
+Sections~\ref{sec:11.3} and~\ref{sec:11.4} reconstruct a pure state on
+the full spin algebra from the row law.
+
+Exact preservation of an interior marginal has two close antecedents.
+Kangle Li and Liujun Zou \cite[Lemmas~XI.9--XI.10]{liz} proved quantitative
+adjustment and recovery estimates for finite systems. The manuscript
+\emph{Periodic gaps, bulk uniqueness and boundary stability in quantum
+spin chains} \cite[Section~8.3]{edge} uses two separated buffers to
+compare invariant minimizers under a uniform periodic gap above a
+simple ground level.
+Section~\ref{sec:11.5} gives an independent vectorization argument for
+the adjustment and uses universal recovery \cite{jrsww}. Purity lets us
+choose cuts for an arbitrary locally stable state, even a noninvariant
+one. Vanishing total excess then controls the square of the shift
+without a uniform gap. Once uniqueness is proved, the infinite-chain
+Lieb--Schultz--Mattis obstruction at half filling gives gaplessness
+\cite[Theorem~3.4 and Corollaries~3.5--3.6]{tasaki}. We give the local
+twist argument in Section~\ref{sec:11.6}. We require no susceptibility
 estimate or correlation asymptotics. A tent response bound lies outside
-the theorem. Section~\ref{sec:12} treats small symmetric perturbations
-separately.
+the theorem. Section~\ref{sec:12} treats small symmetric perturbations separately.
 
 \subsection{Local tests and representations}\label{sec:1.2}
 
@@ -472,7 +509,7 @@ single-wall minimum. Two neighboring auxiliary equations give a lower bound. A t
 the possible lowest pair from the other zero positions, so that a variational trial in a
 limiting model can be continued to the target couplings.
 
-The finite-row method is adapted from Peng--Wu~\cite{pw}. Appendix~\ref{sec:A} includes the
+The finite-row method is adapted from Peng--Wu~\cite[Theorem~I.1]{pw}. Appendix~\ref{sec:A} includes the
 derivation of the finite identities and potential comparison used here. No classical
 Dobrushin--Lanford--Ruelle (DLR) classification, infinite-volume exchange relation, Bethe
 completeness or root-string hypothesis is an input.
@@ -1277,7 +1314,7 @@ be \(\alpha_{K_0}^{-1}(Z_0^{\rm site})\) or a sufficiently accurate local approx
 \subsection{The physical one-site mean}\label{sec:9.2}
 
 We now identify the order parameter, including the choice of transported state. This
-calculation uses the common-cut construction of~\cite[II]{pw}. We compare the two endpoint
+calculation follows the common-cut proof of~\cite[Proposition~II.1]{pw}. We compare the two endpoint
 projections of an open sweep. The comparison fixes the transpose symmetry needed in the
 reflection equations.
 
@@ -1429,9 +1466,20 @@ For the first bracketing the left factor is \(d_i B^a_{ih}\), the right \(d_l A^
 the opposite bracketing, which enforces \(a\mathbf u=\mathbf d b\) on output and input words,
 these are \(d_h B^a_{hi},d_j A^b_{lj}\). Each finite end array has norm at most one by
 Bessel's inequality with the indicated weights, and converges on each fixed positive label to
-the displayed entries. The limiting arrays have norm one, so convergence is in norm. The error
-before regrouping labels is rapid in operator norm and after regrouping obeys the same
-trace-norm bound used on the edges.
+the displayed entries. The limiting arrays have norm one, so convergence is in norm.
+Let \(E\) be the error before regrouping, rapid in operator norm.
+For unit Hilbert--Schmidt arrays \(\xi,\eta\), trace duality and the
+Hilbert--Schmidt product inequality bound the absolute pairing of the
+regrouped error at the first end by
+\[
+ \|E\|\,\|\operatorname{diag}(d)\overline{\xi}\|_1
+        \|\eta\operatorname{diag}(d)\|_1
+ \le \|E\|\,\|d\|_2^2 \le \|E\|.
+\]
+Here the row index of the first matrix is \(i\) and the column index
+of the second is \(l\), with the carrier signs in the other indices.
+The reversed contraction uses \(h,j\) in their place. Thus the bound
+is independent of the retained Schmidt rank at both ends.
 
 Thus both projections have the same range by the common maximizing pair. In particular
 \((M^a)^{\mathsf T}=\varsigma M^a\) for one sign \(\varsigma\), and \(\langle
@@ -1848,20 +1896,22 @@ Indeed in the latter case every limit is a constant of modulus one, real by cros
 midpoint. The conclusion concerns the shift on a joint eigenline. Since the square of the
 shift is diagonal in the same basis, it will control coherent superpositions as well.
 
-Put \(P_N=T_N(1/2)\). Its spectral radius \(r_N\) is at least one. To see this for \(l>0\),
-use zero normalized pressure at the critical weights~\cite[III.1]{pw}, which implies \(\limsup
-r_M^{1/M}\ge1\) by bounding the even torus trace by \(2^M r_M^M\). Equivalently the pressure
-follows by taking positive ordered weights to the given point in the face model, whose log
-partition sum per site is Lipschitz in the log weights. The ordered normalization is fixed by
-the two leading lines on long rectangular tori.
-
-For every fixed even \(N\), interchange the two directions of a torus, using invariance of the
-gate under exchange of its two legs and Hermiticity at the midpoint. Then
+Put \(P_N=T_N(1/2)\) and \(r_N=\|P_N\|\), its spectral radius.
+Fix interior elliptic parameters and let \(T_n^{\rm ell}\) be the
+normalized periodic row at \(t=\gamma/2\), with norm \(r_n^{\rm ell}\).
+The two zero-free periodic lines of Sections~\ref{sec:5}--\ref{sec:6}
+give \(r_M^{\rm ell}\ge1-o(1)\) as even \(M\to\infty\).
+By Hermiticity and exchange of the two legs on an even torus,
 \[
-2^N r_N^M\ge \operatorname{tr}P_N^M
-             =\operatorname{tr}P_M^N\ge r_M^N .
+ 2^N(r_N^{\rm ell})^M
+ \ge \operatorname{tr}\big[(T_N^{\rm ell})^M\big]
+ = \operatorname{tr}\big[(T_M^{\rm ell})^N\big]
+ \ge (r_M^{\rm ell})^N .
 \]
-Take \(M\to\infty\) and then use fixed-width continuity to include \(l=0\).
+Take \(M\)th roots and let \(M\to\infty\) at fixed even \(N\) and
+fixed elliptic parameters. This gives \(r_N^{\rm ell}\ge1\).
+Now degenerate at fixed \(N\) as in Section~\ref{sec:11.1}.
+Finite-matrix continuity gives \(r_N\ge1\), including at \(l=0\).
 
 A line realizing \(r_N\) has a subsequential holomorphic limit on the open strip which attains
 modulus one inside, and hence is constant of modulus one. It converges also on a smaller disk
@@ -1928,14 +1978,59 @@ translation-invariant periodic minimizing densities. No translation-invariant st
 density, by the bound on the closing bond. We first show that every such minimizer has the
 same joint \(Z\) law.
 
+\paragraph{The full-plane arrow law.}
+For \(0<l<\pi/2\) put \(r=\tan(l/2)\) and
+\(h=r/\tan l=(1-r^2)/2\). At the midpoint \(A=B_1=h\), \(D=r^2\).
+Omitting the common scalar, the staggered tensor and the change of
+edge signs at vertex \((i,j)\) are
+\[
+ \begin{pmatrix}
+ 1&0&0&h\\0&r^2&h&0\\0&h&r^2&0\\h&0&0&1
+ \end{pmatrix},
+ \qquad (L,D,R,U)\longmapsto(sL,-sD,-sR,sU),
+ \qquad s=(-1)^{i+j}.
+\]
+Here \(D\) in the edge tuple denotes the lower edge. The multipliers
+\((s,-s,-s,s)\) agree on shared edges and preserve \(LRDU=1\).
+With columns \((L,D)\) and rows \((R,U)\) in the order of
+Appendix~\ref{sec:A}, this maps the tensor to the original arrow
+weights \((a,b,c,d)=(h,h,1,r^2)\). It maps the exterior signs as well,
+so it conjugates the conditional kernels for every finite edge set.
+Thus \(0<a=b<c\), \(d>0\) and \(c=a+b+d\) since \(2h+r^2=1\).
+
+We use the unnumbered opening Theorem, item~1, of
+Peng and Wu~\cite{pw}. For strictly positive weights with
+\(2\max\{a,b,c,d\}\le a+b+c+d\), including equality, there is exactly
+one arrow DLR measure on the full plane. No translation symmetry or
+boundary sector is assumed. In particular all such measures induce
+the same law on the vertical edges crossing a specified horizontal cut.
+
+The proof in \cite{pw} lifts any arrow law to face spins by choosing
+the common sign fairly (Section~III.1). Proposition~III.1 establishes
+the periods \((1,1)\) and \((1,-1)\) for every face law. At our symmetric
+point, if \(r^2\ge h^2\), Proposition~V.1 gives equality of the
+period-averaged probabilities of the four diagonal agreement patterns
+by pressure differentiability. Section~V.2 uses the vanishing ordered
+polarization at the transition (Propositions~II.1 and~III.4),
+domination by the plus boundary and local reweighting to obtain
+equality of all spin moments. If \(r^2<h^2\), Sections~V.3--V.5
+use a height comparison to prove vanishing of the wired product mean,
+identify the two bond limits and recover the face law by coloring
+finite clusters. Projecting gives arrow uniqueness. Lemmas~III.2
+and~III.3 handle row determination and transfer to the midpoint for
+anisotropic critical weights. We are already at that midpoint.
+
+The proof in \cite{pw} (\#322) uses neither the present paper (\#330)
+nor any unrefereed third-party result from 2025--2026. In particular,
+Sections~I and~V.4 of \cite{pw} derive the scalar row estimates and
+the product-spin expansion, respectively. Here we use the classical
+uniqueness conclusion twice, for the conditioned limit below and for
+purity in Section~\ref{sec:11.4}.
+
 Fix a real cylinder function \(f\) of the spins, and let \(A_N\) denote the diagonal matrix of
-its spatial average over the ring. Let \(m\) be its expectation on a row of the normalized
-midpoint model. For \(l>0\) this is the unique strictly positive critical arrow law
-of~\cite{pw} in the staggered convention. Indeed \(A+B_1+D=1\) with all three entries
-positive. In the unstaggered arrow weights the fourth, dominant weight equals the sum of these
-three. The staggered change of coordinates transports the DLR kernels bijectively. At \(l=0\)
-the definition of the row law is given below. Both laws are shift invariant and invariant
-under simultaneous reversal.
+its spatial average over the ring. Let \(m\) be its expectation on the specified row in
+staggered coordinates. At \(l=0\) the definition of the row law is given below.
+Both laws are shift invariant and invariant under simultaneous reversal.
 
 \paragraph{An exponential estimate for a row event.}
 
@@ -1965,8 +2060,10 @@ Translate the packing over the residues, ignoring a vanishing seam fraction. Any
 the conditional equations at one residue in the limit would cost order \(N^2\), since every
 fixed larger neighborhood can be used. Equivalently one may sum a bounded local test against
 its conditional expectation difference and apply Pinsker and Cauchy--Schwarz. Legal
-configurations are closed under local limits. The uniqueness result of~\cite{pw} therefore
-contradicts the empirical discrepancy.
+configurations are closed under local limits. Averaging over even rows
+only guarantees vertical period two. Full DLR uniqueness from
+\cite[opening Theorem, item~1]{pw} nevertheless fixes the law on the
+specified cut, contradicting the empirical discrepancy.
 
 \paragraph{The zero entry at the isotropic antiferromagnet.} At \(l=0\) remove the common scalar. The midpoint tensor is
 \begin{equation}\label{eq:27}
@@ -2155,8 +2252,11 @@ then extends the conclusion to \(\nu\).
 For \(l>0\) lift the event to the vertical row of the unique arrow Gibbs law. Every finite
 legal alteration changes an even number of signs across this cut, by multiplying the vertex
 parity equations on one side of the cut. Thus the event is tail measurable modulo null sets
-(conditional on the outside of a box it is constant on each finite fiber). The unique DLR law
-is tail trivial, since conditioning on a nontrivial tail event would yield two such laws.
+(conditional on the outside of a box it is constant on each finite fiber).
+Conditioning on a nontrivial such event and on its complement would
+preserve every finite DLR equation and give two different row laws.
+Full-plane uniqueness \cite[opening Theorem, item~1]{pw} rules this
+out even if conditioning destroys translation invariance.
 
 At \(l=0\) a finite alteration preserves the staggered sum of the changed row spins. In fact
 \eqref{eq:27} implies \(L+R=D+U\), and the alternating sum of the changes on the two
@@ -2181,8 +2281,32 @@ purity.
 Bounded total excess alone allows a localized defect. We will obtain vanishing excess while
 preserving the state on an increasing interval. The construction uses the actual marginals on
 two separated end blocks together. Taking a product of two independently recovered interiors
-would not control the energy at their join. Write \(S_k\) for the entropy of a \(k\)-site
-block in \(\Phi\) and \(s_k=S_{k+1}-S_k\). Strong subadditivity~\cite{lr} gives \(s_{k+1}\le
+would not control the energy at their join.
+
+Li and Zou \cite[Supplement~XI.D, Lemmas~XI.9--XI.10]{liz} proved a
+stronger quantitative form of the channel step for arbitrary finite
+systems, without a gap hypothesis. Write \(E\) for the exterior,
+\(B\) for the buffers and \(C\) for the middle. For target \(\rho\)
+and input \(\tau\), set \(\epsilon=\|\rho_{EB}-\tau_{EB}\|_1\) and
+\(\eta=I_\rho(E:C\mid B)\). Their channel on \(BC\) produces \(\zeta\)
+with
+\[
+ \zeta_{BC}=\rho_{BC},\qquad
+ \|\zeta_{EBC}-\rho_{EBC}\|_1
+ \le 2\sqrt{\eta}+\sqrt{2\epsilon}+\tfrac32\epsilon .
+\]
+The December 14 manuscript in the EDGE Public collection
+\cite[Section~8.3]{edge} applies this idea to two separated buffers
+on a ring, keeping the interior exact so that
+only crossing terms incur an error. That comparison of invariant
+minimizers uses a uniform gap above a simple periodic ground level.
+We give an independent qualitative construction by vectorization
+for fixed buffers. Here the target may be noninvariant. We choose its
+cuts using purity, compare energies in both directions and use
+\eqref{eq:25} in place of a gap estimate.
+
+Write \(S_k\) for the entropy of a \(k\)-site block in \(\Phi\) and
+\(s_k=S_{k+1}-S_k\). Strong subadditivity~\cite{lr} gives \(s_{k+1}\le
 s_k\). The Ces\`aro means of these differences tend to zero by Section~\ref{sec:11.2}, so
 \(s_k\downarrow0\).
 
@@ -2216,7 +2340,7 @@ I_\sigma(A:C\mid B)
 Indeed \(I(A:C\mid B)=S(A\mid B)-S(A\mid BC)\), and weak monotonicity says \(S(A\mid
 BC)+S(A\mid D)\ge0\). The two terms on the right of \eqref{eq:30} involve only fixed-size
 marginals. Each tends to \(2s_k\) by the product limit at the cuts. The universal recovery
-inequality for partial trace~\cite[Theorem~2.1 and Corollary~4.1]{jrsww} supplies a channel
+inequality for partial trace~\cite[Theorem~2.1, Remark~2.4(2) and Corollary~4.1]{jrsww} supplies a channel
 \(\mathcal R:B\to BC\) with
 \[
 \begin{aligned}
@@ -2235,17 +2359,25 @@ supports, and the channel on \(B\) can be completed off support.
 summing small errors over \(I\) need not work. We record the small correction on the input.
 Suppose two densities \(\tau,\sigma\) on a fixed finite system tend to the same density \(d\),
 possibly singular. There is a channel taking \(\tau\) to \(\sigma\) whose action on every
-extension of \(\tau\) changes trace norm by \(o(1)\). Take canonical purifications on the
-system and a copy, using vectorization. With inverse on the support, set
+extension of \(\tau\) changes trace norm by \(o(1)\). For the system and its copy use
+\(|X\rangle=\sum_{ij}X_{ij}|i\rangle\otimes|j\rangle\), so the canonical
+purification of \(\tau\) is \(|\sqrt{\tau}\rangle\). With inverse on the support, set
 \[
 R=(1-o(1))d^{-1/2},\qquad X=\sqrt\sigma R\sqrt\tau ,
 \]
 scaling down enough that \(R\tau R,R\sigma R\le I\). For instance take the prefactor to be the
 inverse square root of the maximum of \(1,\|d^{-1/2}\tau d^{-1/2}\|,\|d^{-1/2}\sigma
 d^{-1/2}\|\). This tends to one on the fixed support. Then \(XX^*\le\sigma\), \(X^*X\le\tau\),
-and \(X\to\sqrt d\). Complete \(|X\rangle\langle X|\) to a joint density of marginals
-\(\sigma,\tau^{\mathsf T}\) by adding the tensor product of the two residuals divided by their
-common trace, omitting it if zero.
+and \(X\to\sqrt d\). In this calculation let \(A,D\) denote the residual
+matrices \(A=\sigma-XX^*\), \(D=\tau-X^*X\), with
+\(m=\operatorname{tr}A=\operatorname{tr}D\). For \(m>0\) take the joint density
+\[
+ |X\rangle\langle X|+\frac{A\otimes D^{\mathsf T}}{m}.
+\]
+For \(m=0\) omit the second term. The marginals of the first term are
+\(XX^*\) and \((X^*X)^{\mathsf T}\), so the completed marginals are
+\(\sigma\) and \(\tau^{\mathsf T}\) also for complex matrices.
+The added term has trace norm \(m\to0\).
 
 This density is \(o(1)\) from the canonical purification of \(\tau\). It is obtained by a
 channel on the first factor because the second marginal agrees (purify and use an isometry on
@@ -2329,8 +2461,11 @@ Let \(\theta\) be the shift \(j\mapsto j+1\). The integer spectrum of \(n_{L+1}\
  U_L^*\theta(U_L)=\exp\!\left(-\frac{2\pi i}{L}\sum_{j=1}^L n_j\right).
 \]
 The last factor tends to \(-1\) on the cyclic vector. Thus \(\omega(U_L)\to0\) by translation
-invariance. This is the local form of the Lieb--Schultz--Mattis twist~\cite{lsm}. The two
-costs of \(U_L,U_L^*\) are nonnegative and sum to at most \(4JL(1-\cos(2\pi/L))\), since
+invariance. This is the local form of the Lieb--Schultz--Mattis twist~\cite{lsm}.
+For the infinite-chain filling obstruction and its Affleck--Lieb
+specialization see Tasaki \cite[Theorem~3.4 and Corollaries~3.5--3.6]{tasaki}.
+Here the costs of \(U_L,U_L^*\) are nonnegative and sum to at most
+\(4JL(1-\cos(2\pi/L))\), since
 \(\|XX+YY\|=2\). The centered vectors therefore have norm tending to one and vanishing energy
 on the orthogonal complement of the full kernel. Thus the spectrum meets every interval \((0,\epsilon)\),
 including at the isotropic antiferromagnet. This proves Theorem~\ref{th:critical} and completes the proof of
@@ -2929,14 +3064,24 @@ scalar and telescoping corrections in \eqref{eq:1}, twice the matrix in the exam
 \section*{Scope of the finite checks}
 \markboth{Scope of the finite checks}{Scope of the finite checks}
 \addcontentsline{toc}{section}{Scope of the finite checks}
-The companion program checks finite identities in two ways. With integer
-and rational arithmetic it tests the shift-removed derivative in
-\eqref{eq:20}, commutation, crossing and torus rotation. It also tests the
-kink projector overlap, the two eliminations \eqref{eq:9} and \eqref{eq:11},
-the move orbits of Section~\ref{sec:11.4}, and examples of the local
-compressions, matched joins and filter identity. For the input correction
-in Section~\ref{sec:11.5} it checks positivity of the residuals and both
-marginals for four noncommuting pairs with a singular common limit.
+Given the local first derivatives in units of \(b\), the companion
+program \texttt{verify.py} checks the shift-removed insertion identity
+for \(H_{N,p}+NI\) exactly. Here \(H_{N,p}\) denotes \eqref{eq:18}
+with seam \(X^p\). This test omits the scalar \(NF'(0)I\) in \eqref{eq:20}.
+The program tests the bulk energy from \(F'(0)\) separately by
+numerical quadrature at \(u=-1,0,-1/2\).
+
+Integer and rational checks cover commutation, crossing, torus rotation,
+the midpoint gauge at both vertex parities, the kink projector overlap,
+the two eliminations \eqref{eq:9} and \eqref{eq:11} and the move orbits
+of Section~\ref{sec:11.4}. Further examples test signed cancellation
+of singleton columns, their guards and residual support, shifted seams,
+matched joins and the filter identity. For the correction in
+Section~\ref{sec:11.5} the program checks positivity of the residuals
+and both marginals for four real noncommuting pairs with a singular
+common limit. It also tests \(m=0\) and the complex input projector
+onto \((1,i)/\sqrt2\) with target \(|0\rangle\langle0|\). The latter
+test verifies that omitting the transpose of \(D\) changes the copy marginal.
 
 The loop calculation exhausts the turn assignments on the \(2\times4\)
 and \(4\times4\) tori. On the latter, \(45\,107\) assignments have genus
@@ -2944,10 +3089,9 @@ zero and \(20\,429\) have genus one. The sum of \(2^{\#\text{loops}}\)
 is \(573\,696\), also obtained by tracing powers of the integer row
 formed by multiplying \eqref{eq:27} by two.
 
-Floating-point comparisons test the height-column recurrence for the
+Other floating-point comparisons test the height-column recurrence for the
 periodic and spin-flip seams, elliptic addition, the polarization
-reflection, the Green functions in \eqref{eq:8}, the free-line scale,
-the critical pressure derivative at three anisotropies and the torus
+reflection, the Green functions in \eqref{eq:8}, the free-line scale and the torus
 kernel following \eqref{eq:21}. These comparisons give no rigorous error
 bounds for the infinite series. The arguments for convergence, spectral
 completeness at bounded energy, purity and the infinite-volume gaps are
@@ -3022,6 +3166,11 @@ models with \(1\le q\le4\).
 \emph{Commun. Math. Phys.} \textbf{349} (2017), no.~1, 47--107.
 \doi{10.1007/s00220-016-2759-8}.
 
+\bibitem{edge}
+\emph{Periodic gaps, bulk uniqueness and boundary stability in quantum spin chains}.
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/e3abadc15d8c68c79dcc1ee24cc76395e9fd575a/papers/spin-one-bulk-uniqueness/paper.md}{EDGE Public manuscript},
+December 14, 2026, Section~8.3.
+
 \bibitem{eefr}
 E.~Ercolessi, S.~Evangelisti, F.~Franchini and F.~Ravanini.
 Correlation length and unusual corrections to entanglement entropy.
@@ -3062,6 +3211,12 @@ The complete set of ground states of the ferromagnetic XXZ chains.
 \emph{Adv. Theor. Math. Phys.} \textbf{2} (1998), no.~3, 533--558.
 \doi{10.4310/ATMP.1998.v2.n3.a4}.
 
+\bibitem{liz}
+K.~Li and L.~Zou.
+Stability of energy gap of macroscopic quantum matter.
+Preprint, November 4, 2026. \arxiv{2611.06528}.
+Supplement~XI.D, Lemmas~XI.9--XI.10.
+
 \bibitem{lr}
 E.~H. Lieb and M.~B. Ruskai.
 Proof of the strong subadditivity of quantum-mechanical entropy.
@@ -3080,6 +3235,11 @@ On ground states of the one-dimensional ferromagnetic XXZ model.
 \emph{Lett. Math. Phys.} \textbf{37} (1996), no.~4, 397--403.
 \doi{10.1007/BF00312671}.
 
+\bibitem{oaistrip}
+OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Self-dual-random-cluster-interfaces-below-one-September-23-2026/paper.pdf}{Self-dual random-cluster interfaces below one}.
+OpenAI Math Release preprint, September 23, 2026, Section~7.
+
 \bibitem{pei}
 Y.~R. Pei. Spin correlations of the critical XXZ chain in imaginary time.
 Preprint (2026). \doi{10.5281/zenodo.25620613}.
@@ -3092,12 +3252,31 @@ Zenodo (2026). \doi{10.5281/zenodo.25768282}.
 \bibitem{pw}
 Q.~Peng and P.~Wu.
 Gibbs measures and spontaneous polarization in the symmetric eight-vertex model.
-Zenodo (2026). \doi{10.5281/zenodo.25766307}.
+Preprint \#322, v1.0.2. Zenodo (2026). \doi{10.5281/zenodo.25769011}.
+
+\bibitem{santana}
+F.~T. Sant'Ana.
+XY-anisotropy dependence of the spontaneous staggered magnetization
+of the gapped XYZ spin-\(1/2\) chain.
+Preprint (2026). \arxiv{2610.12798}.
 
 \bibitem{stormer}
 E.~St{\o}rmer.
 Symmetric states of infinite tensor products of \(C^*\)-algebras.
 \emph{J. Funct. Anal.} \textbf{3} (1969), no.~1, 48--68.
 \doi{10.1016/0022-1236(69)90050-0}.
+
+\bibitem{tasaki}
+H.~Tasaki.
+The Lieb--Schultz--Mattis theorem. A topological point of view.
+In \emph{The Physics and Mathematics of Elliott Lieb}, vol.~2,
+405--446. EMS Press, 2022.
+\doi{10.4171/90-2/46}. \arxiv{2202.06243}.
+
+\bibitem{xin}
+Z.~Xin, J.~Cao, W.-L. Yang and Y.~Wang.
+Exact physical quantities of the XYZ spin chain in the thermodynamic limit.
+\emph{JHEP} \textbf{02} (2025), 086.
+\doi{10.1007/JHEP02(2025)086}.
 \end{thebibliography}
 \end{document}
