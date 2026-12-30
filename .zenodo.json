@@ -2,7 +2,7 @@
   "title": "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "We classify all locally stable ground states of the zero-field spin-half XYZ chain on the line for every real nearest-neighbor coupling triple. We determine the bottom of the positive spectrum above the full GNS kernel whenever this spectrum is nonempty in a pure ground-state representation. On the critical XXZ face with equal positive transverse couplings J and −1 ≤ Jz/J < 1, the unique ground state is pure, with simple zero and spectrum [0,∞). In the reduced region Jz > Jx > 0 and −Jx ≤ Jy < Jx, the two ordered pure states have a common positive gap. Its lower edge belongs to the continuous spectrum. The two-state classification persists under small exponentially decaying perturbations of any fixed period that preserve spin reversal. An arbitrarily weak local reduction of a bond pins interfaces of either orientation, with a quadratic binding law. For each fixed local defect preserving spin reversal and sufficiently small positive coupling, a two-by-two matrix counts the bound levels below the interface continuum. On the easy-axis ferromagnetic face the ground states include the kink and antikink kernels.",
+  "description": "We classify all locally stable ground states of the zero-field spin-half XYZ chain on the line for every real nearest-neighbor coupling triple. We determine the bottom of the positive spectrum above the full GNS kernel whenever this spectrum is nonempty in a pure ground-state representation. On the critical XXZ face with equal positive transverse couplings J and −1 ≤ Jz/J < 1, the unique ground state is pure, with simple zero and spectrum [0,∞). In the reduced region Jz > Jx > 0 and −Jx ≤ Jy < Jx, the two ordered pure states have a common positive gap. Its lower edge belongs to the continuous spectrum. The two-state classification persists under small exponentially decaying perturbations of any fixed period that preserve spin reversal. An arbitrarily weak local reduction of a bond pins interfaces of either orientation, with a quadratic binding law. For each fixed local defect preserving spin reversal and sufficiently small positive coupling, a two-by-two matrix counts the bound levels below the interface continuum. On the easy-axis ferromagnetic face the ground states include the kink and antikink kernels. The Stage 1 Lean 4 companion proves finite identities and conditional estimates, with all nine numbered results still only partially formalized.",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -26,5 +26,13 @@
     "transfer matrices",
     "kink states",
     "interface pinning"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
   ]
 }

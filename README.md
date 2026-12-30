@@ -5,7 +5,13 @@ December 30, 2026 · [Correspondence with Qian Peng](mailto:qianpeng@student.uni
 
 [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain)
 
-The [previously published manuscript](https://doi.org/10.5281/zenodo.25771126) predates the results on periodic perturbations of the full ground-state space and pinning by local defects in this revision.
+Revision v1.1.1 adds a partial Lean 4 companion to the [v1.1.0 manuscript](https://doi.org/10.5281/zenodo.25777031). The [concept DOI](https://doi.org/10.5281/zenodo.25769058) links the published versions.
+
+## Lean 4 companion
+
+The Stage 1 archive `XYZ-lean4-stage1-v111.tar.gz` contains 166 named theorems. They include local Ising tests, finite Baxter row identities, twisted shift eigenvectors, conditional strip and spectral estimates, and a two-channel reduction at a threshold. Five dimer and triangle identities are supplementary. **All nine numbered results remain partial (0/9 fully formalized).** The analytic estimates, the construction of the infinite-volume dynamics and the passage to the physical spectra still rely on the paper.
+
+After extraction, see `SCOPE.md` for the hypotheses and remaining steps for each result. The archive's `check_bundle.py` checks the stored records and file hashes against this revision when given the path to `main.tex`. It does not run a proof checker.
 
 ## Ground states on the line
 
