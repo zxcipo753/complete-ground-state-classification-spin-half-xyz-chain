@@ -33,29 +33,29 @@
 \title{\bfseries\LARGE Complete Classification of Locally Stable\\[2pt]
 Ground States and GNS Spectral Gaps for the\\[2pt]
 Two-Sided Spin-Half XYZ Chain}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
   \and Peiwei Wu}
 \date{December 30, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We classify the states of the two-sided spin-half XYZ chain that are stable
-under every local variation, for all real nearest-neighbor couplings at zero
-field. We determine the lower edge of the positive spectrum in each pure
-ground-state representation. On the XXZ face with equal positive transverse
-couplings \(J\) and \(-1\le J_z/J<1\), the ground state is unique and pure.
-Its GNS Hamiltonian has a simple zero and positive spectrum arbitrarily
-close to zero. We prove uniqueness first for translation-invariant energy
-minimizers. A recovery channel then places the exact restriction of any
-locally stable state on rings of vanishing total excess energy. In the
-massive region with unequal transverse couplings, we transport spectral
-subspaces of commuting transfer matrices to spaces of spin configurations
-with finitely many walls. The one-wall dispersion excludes interface ground
-vectors. Two ordered pure states remain, and their common gap is determined
-by a bound pair or by two separated walls. On the easy-axis ferromagnetic
-face we recover the kink and antikink sectors and their gap above the entire
-kernel. We also prove stability of the two ordered bulk phases under small
-symmetric perturbations in the massive interior.
+For every real nearest-neighbor coupling triple at zero field we classify
+all locally stable states of the two-sided spin-half XYZ chain and determine
+the lower edge of the positive spectrum in every pure ground-state
+representation where it is nonempty. On the XXZ face
+\(J_x=J_y=J>0\), \(-1\le J_z/J<1\),
+the state is unique and pure, with simple GNS zero and spectrum
+\([0,\infty)\). We pass from invariant minimizers to arbitrary states by
+placing a prescribed marginal on rings of vanishing total excess energy.
+In the gauge \(J_z>J_x>0\), \(-J_x\le J_y<J_x\), exactly two ordered
+pure states remain. Their common gap is the energy of a bound pair or
+of two separated walls. The threshold is never an eigenvalue.
+For each fixed period the two-state classification persists under
+sufficiently small spin-reversal invariant perturbations with exponential decay.
+Weakening a single bond by a small fraction \(t>0\) instead pins an
+interface of either orientation, with binding energy asymptotic to
+a positive constant times \(t^2\). At \(0<J_x=J_y<J_z\) we recover
+the kink and antikink sectors.
 \end{abstract}
 
 \section*{Local variations and boundary conditions}
@@ -141,6 +141,8 @@ Reduced parameters & Pure ground states & Threshold\\
 \par\medskip
 If \(R=0\), all states qualify, the generator is zero and the positive
 spectrum is empty.
+For the first two rows the positive threshold belongs to the continuous
+spectrum. In both gapless rows the spectrum is \([0,\infty)\).
 \end{theorem}
 
 For \(x=1\) take the two equal axes as the transverse axes. A staggered
@@ -191,14 +193,22 @@ On the easy-axis antiferromagnetic edge \(y=-x\), \(0<x<1\), the
 conventional XXZ anisotropy is \(\Delta=1/x>1\). Aizenman,
 Duminil-Copin and Warzel \cite[Proposition~1.3 and Theorem~1.4]{adw}
 constructed two infinite-chain limits exchanged by a one-site shift
-and proved N\'eel order. Here we show that exactly two pure locally
-stable states exist on that edge and determine the positive
-spectral threshold in each representation.
+and proved N\'eel order. Datta and Kennedy~\cite{dk} proved momentum
+dependence of a forced interface on odd rings for the highly anisotropic
+antiferromagnetic XZ and XXZ chains. Matsui~\cite[Theorem~1.2]{matanti}
+proved the full two-state classification for sufficiently large
+\(\Delta\). His analysis of soliton sectors explains why a dispersion
+on rings alone cannot exclude a localized ground state on the line.
+Here we obtain that classification for every \(\Delta>1\), determine
+the gap in each pure sector and treat unequal transverse couplings
+by the same construction.
 
 Baxter's transfer matrices connect the eight-vertex model to the
 anisotropic Heisenberg chain \cite{baxter72,baxter73}. The polarization
 product goes back to Baxter and Kelland \cite{bk}, and the low-lying
 excitation formula to Johnson, Krinsky and McCoy \cite{jkm}.
+Jimbo, Miwa and Nakayashiki \cite{jmn} obtained the product from
+difference equations for correlation functions.
 Sant'Ana \cite{santana} expresses the staggered magnetization in terms
 of the XYZ couplings. Xin, Cao, Yang and Wang \cite[Sections~3--4]{xin}
 use distributions of transfer zeros to compute thermodynamic excitation
@@ -240,10 +250,16 @@ XY model studied by Araki \cite{araki}. The free ground-state classification is 
 Araki and Matsui \cite{am}. Their analysis also treats the anisotropic
 XY subcase obtained by setting one coupling to zero. Here the argument
 for the interacting points includes the free point.
+Ryan~\cite[Theorem~1.1]{ryan}, in the sign convention \(\Delta=u\),
+proved convergence of specified finite-volume states and two-sided
+polynomial bounds on transverse correlations for
+\(-1\le u\le1/2\). Theorem~\ref{th:critical} identifies all locally
+stable states throughout \([-1,1)\). It gives no correlation exponent.
 
-For the six-vertex strip, OpenAI \cite[Section~7, Lemmas~7.12--7.14]{oaistrip}
-uses a spin-one quotient in the inversion of two normalized rows and
-continues scalar eigenvalues across the edge. A related finite-ring
+For the six-vertex strip, the proof in
+\cite[Section~7, Lemmas~7.12--7.14]{oaistrip} uses a spin-one quotient
+in the inversion of two normalized rows and continues scalar
+eigenvalues across the edge. A related finite-ring
 question occurs in Pei's study of imaginary-time
 correlations \cite[Theorems~3 and 4]{pei}. For antiferromagnetic
 anisotropy \(0\le\Delta'\le1\), those statements concern the norm of a
@@ -278,8 +294,27 @@ without a uniform gap. Once uniqueness is proved, the infinite-chain
 Lieb--Schultz--Mattis obstruction at half filling gives gaplessness
 \cite[Theorem~3.4 and Corollaries~3.5--3.6]{tasaki}. We give the local
 twist argument in Section~\ref{sec:11.6}. We require no susceptibility
-estimate or correlation asymptotics. A tent response bound lies outside
-the theorem. Section~\ref{sec:12} treats small symmetric perturbations separately.
+estimate or correlation asymptotics.
+
+For a chain with a unique periodic ground state and a simple gapped
+GNS vacuum, Teufel~\cite[Section~2]{teufel} proves local determination
+and gap stability. In our ordered region a long interval of the other
+phase costs only two walls. Section~\ref{sec:12} compares energy with
+the number of walls and then treats opposite tails separately.
+Folding the momentum by the perturbation period can bring both
+one-wall minima to the same point. We control the determinant on this
+whole subspace, without choosing smooth eigenvectors at a crossing.
+A single weakened bond has a different effect. For defects on frustrated
+XY rings see Torre, Mari\'c, Franchini and Giampaolo~\cite{torre}.
+Theorem~\ref{th:pin} proves binding on the line throughout the first
+two rows of Theorem~\ref{th:main}. The weak-coupling calculation is
+related to the one-dimensional bound-state mechanism of Simon~\cite{simon}.
+For a reduction to the set of minimizing momenta in a continuum
+problem see Hainzl and Seiringer~\cite[Theorem~1]{hs}. Here the
+defect first changes the vacuum itself. After removing that change
+we obtain a two-dimensional matrix at threshold. Its positive
+eigenvalues count the interface levels below the continuum even when
+the limiting matrix is singular (Corollary~\ref{cor:defect}).
 
 \subsection{Local tests and representations}\label{sec:1.2}
 
@@ -348,6 +383,26 @@ tensor decomposition, or directly the cyclic subspace of a direct sum of vector
 implementations with the bottoms subtracted.
 
 \end{itemize}
+
+\paragraph{Adding excitation energies.}
+In a pure translation-invariant ground state the GNS spectrum is
+closed under addition. Indeed translates of a fixed observable
+converge weakly to its mean times the identity. Every weak cluster
+point commutes with the local algebra, and purity makes it scalar.
+For spectral points \(a,b\), choose local \(A,B\) giving unit vectors
+on the vacuum \(\Omega\), with residual norms below \(\epsilon\) at
+\(a,b\), respectively. This is possible by the core property.
+Write \(B_j\) for a translate and \(\delta=[H,\cdot]\) in the chosen units.
+Then \(\|AB_j\Omega\|\to1\), and the residual at \(a+b\) is
+\[
+  (\delta(A)-aA)B_j\Omega+A(\delta(B)-bB)_j\Omega .
+\]
+The limiting norms of the two terms are the original residual norms,
+by clustering and eventual disjointness of the supports. Sending
+\(\epsilon\) to zero proves the assertion. In particular if positive
+spectral points tend to zero, their integer multiples are dense in
+\([0,\infty)\). This observation also applies in a rotated gauge
+before undoing the rotation.
 
 \section{The easy-axis ferromagnet and its wall sectors}\label{sec:2}
 
@@ -447,7 +502,7 @@ information.
 At \(x=z>0\), \(h=z(1-\mathrm{Swap})\). All aligned pure products pass \eqref{eq:1}, because
 each shifted local bond kills them. In any such sector rotate to the up direction. The hopping
 operator above has spectrum \([0,4z]\) on the one-spin space, giving positive spectral support
-arbitrarily near zero. This is gaplessness with quadratic small-momentum energy.
+arbitrarily near zero. By addition the full spectrum is \([0,\infty)\).
 
 The nullspace in this representation is simple. A null vector is fixed by each adjacent swap
 by positivity of all terms, first as a form inequality on the finite-word core and then by
@@ -715,8 +770,9 @@ with argument \(a-\gamma+P=a+d\).
 \section{Exclusion of zeros and the isolated pair}\label{sec:5}
 
 \begin{proposition}[Admissible zeros]\label{prop:zeros}
-From any sequence of lines of bounded energy with convergent massive
-parameters one can extract a limit \(w\) holomorphic on a neighborhood of
+Let even \(N\to\infty\), with parameters converging in the massive
+region of Section~\ref{sec:4.2}. From any sequence of lines of bounded
+energy one can extract a limit \(w\) holomorphic on a neighborhood of
 the closed physical strip, of modulus one on its edges. Its zeros in a
 period have the edge distances in \eqref{eq:12}. Their total multiplicity
 is eventually the zero count for the approximating lines.
@@ -1486,15 +1542,22 @@ Thus both projections have the same range by the common maximizing pair. In part
 M,C(iv)M\rangle\to1\).
 
 Put \(B^a(z)_{ih}=B^a_{ih}(d_h/d_i)^z\) and \(A^b(z)_{jl}=A^b_{jl}(d_l/d_j)^z\). On the
-imaginary edge the last pairing is a weighted average with weights \(d_i^2d_l^2\) of the
-overlaps in
+imaginary edge the last pairing is, up to \(o(1)\), a weighted average
+with weights \(d_i^2d_l^2\) of the overlaps in
 \[
 S_n(t)\sum_{a,h} B^a(z)_{ih}|a,\phi^n_{hl}\rangle
        =\sum_{j,b} A^b(z)_{jl}|\phi^n_{ij},b\rangle+o(1).
 \]
-Each fixed limiting pair of positive labels must saturate since the norms tend to one and a
-fixed deficit would persist in the average. Orthogonality permits truncation of all sums
-first. Apply this identity at \(n+1\), split off the first site by the recursion above, and
+Indeed truncate both copies of \(M\) to finitely many positive
+Schmidt labels first. The discarded pairing is bounded by twice
+the discarded array norm since \(\|C\|\le1\). For retained indices
+the finite singular values converge to the corresponding \(d_i\).
+After regrouping, the two isometries bound the norms inside each
+overlap by one and control the intermediate sums on removal of
+the truncation. Thus no uniform estimate on ratios of small singular
+values is needed. Each fixed pair of exterior labels with positive
+weight must saturate, giving the norm identity displayed above.
+Apply it at \(n+1\), split off the first site by the recursion above, and
 cancel the last \(n\) gates using the identity backwards on the output. Comparing the
 continuing carrier \(b\) and first output \(r\) gives
 \[
@@ -1620,17 +1683,43 @@ from the common constant-background expectation by a rapid function of the dista
 nearer packet. First increase the separation and then the neighborhood sizes. This proves the
 additive limit using summable bounds, including coherences between wall positions. Let
 \(\epsilon\downarrow0\). Since \(D_*=2M\) here, in both cases the lower bound equals the
-spectral infimum. Closedness of the spectrum includes this positive edge, whether or not it is
-an eigenvalue. Restoring \(s\) gives threshold \(sD_*\) for \(H\), hence \(2sD_*\) for
-\(H_{\mathrm{phys}}\).
+spectral infimum. Restoring \(s\) gives threshold \(sD_*\) for \(H\),
+hence \(2sD_*\) for \(H_{\mathrm{phys}}\).
+
+\paragraph{Why the positive edge is continuous.}
+In the units of \eqref{eq:4}, take periodic eigenlines outside the
+doublet with energies tending to \(D_*\). Every limiting divisor has
+exactly two zeros. For \(d<\gamma\) their distances to the edges are
+\(d/2\), and both ordinates are \(\pi/2\) modulo \(\pi\), by strict
+minimality in Section~\ref{sec:6.1}. For \(d\ge\gamma\) they form a
+double zero at \(g+i\pi/2\). In both cases \eqref{eq:14} for a pair
+gives \(w_N(0)^2\to1\). Thus
+\[
+ \lim_{\eta\downarrow0}\limsup_{N\to\infty}
+ \big\|(S_0^2-I)\,1_{[D_*-\eta,D_*+\eta]}
+             (\overline{\mathcal H}_{0,N})\big\|=0 .
+\]
+Indeed the shift commutes with transport, and a failure would select
+a contradicting sequence of joint eigenlines.
+
+If a unit edge eigenvector existed in an equal-tail space, approximate
+it in graph norm by finite sums of words orthogonal to the vacuum.
+For each fixed sum its periodic embeddings have convergent residual
+norms by \eqref{eq:17}, and the two-step shift acts exactly as on the
+line for large rings. Outside the displayed interval the norm of the
+spectral component is at most the residual norm divided by \(\eta\).
+Let the width grow, then the graph error tend to zero at fixed
+\(\eta\), and finally let \(\eta\downarrow0\). The eigenvector would
+be invariant under translation by two. Every nonconstant word has
+infinite orbit, so the only such vectors are multiples of the vacuum.
+This contradiction proves the claim since the spectrum is closed.
 
 \section{The critical face}\label{sec:11}
 
 \begin{theorem}[Critical XXZ face]\label{th:critical}
 For \(J_x=J_y=J>0\) and \(-1\le u=J_z/J<1\) there is exactly one
-state satisfying \eqref{eq:1}. It is pure, its GNS generator has a
-one-dimensional kernel, and every interval \((0,\epsilon)\) with
-\(\epsilon>0\) meets its spectrum.
+state satisfying \eqref{eq:1}. It is pure, and its GNS generator has
+a one-dimensional kernel and spectrum \([0,\infty)\).
 \end{theorem}
 
 The proof includes the known free point and uses no free-fermion solution, Bethe ground vector or correlation asymptotics. Return to Pauli units, divide by \(J\), and interchange the second and third axes
@@ -1859,15 +1948,22 @@ was the left one.
 
 \paragraph{Inversion on compact edge segments.}
 
-Subtract the limiting constant. We have thus recovered \eqref{eq:7} \emph{locally} on the
-growing cells. In \eqref{eq:9} the two advantages at \(z=iv\) now tend to the strip Green
+Subtract the limiting constant from \(U_N\). We have recovered
+\(U_N\to0\) in local \(L^1\) on the growing cells.
+In \eqref{eq:9} the two advantages at \(z=iv\) now tend to the strip Green
 value at \((0,v)\) minus its zero extension at \((a-1,v)\), strictly positive on every compact
 interval, with the pole interpreted by a lower bound. They persist on small disks.
 
-After dividing by \(A_0 B_1\), the logarithm per site of the scalar error is bounded by a
-negative constant plus a fixed sum of absolute translated auxiliary errors and \(o(1)\),
-exactly as in Section~\ref{sec:5}. No pointwise lower bound on a component of \(Q\) is
-required. The scalar denominator has no zeros there, since the two real arguments are near 1
+Divide \eqref{eq:9} by \(A_0B_1\) and bound \(\Lambda_1\) by
+\eqref{eq:6} at site 1. In the scaled variable this gives, almost
+everywhere on a sufficiently small disk, for some \(c>0\),
+\[
+ \frac1N\log\left|\frac{\Lambda_0\Lambda_1}{A_0B_1}-1\right|
+ \le -c+2\sum_{j=-1}^2 |U_N(w+j)|+O(N^{-1}).
+\]
+Only differences of the potentials enter the vector ratios, so
+no sign bound on the renormalized \(U_N\) is needed.
+The scalar denominator has no zeros there, since the two real arguments are near 1
 in units of \(\gamma\), while the next real divisor is at \(a>1\). Averaging on smaller disks
 proves \eqref{eq:10} uniformly over the compact edge segment. Hence the modulus there tends to
 one, by the edge normalization, and likewise on the opposite edge.
@@ -2020,12 +2116,9 @@ finite clusters. Projecting gives arrow uniqueness. Lemmas~III.2
 and~III.3 handle row determination and transfer to the midpoint for
 anisotropic critical weights. We are already at that midpoint.
 
-The proof in \cite{pw} (\#322) uses neither the present paper (\#330)
-nor any unrefereed third-party result from 2025--2026. In particular,
-Sections~I and~V.4 of \cite{pw} derive the scalar row estimates and
-the product-spin expansion, respectively. Here we use the classical
-uniqueness conclusion twice, for the conditioned limit below and for
-purity in Section~\ref{sec:11.4}.
+We need this classical uniqueness result twice, for the conditioned
+limit below and for purity in Section~\ref{sec:11.4}. The proof in
+\cite{pw} is independent of the quantum classification here.
 
 Fix a real cylinder function \(f\) of the spins, and let \(A_N\) denote the diagonal matrix of
 its spatial average over the ring. Let \(m\) be its expectation on the specified row in
@@ -2468,21 +2561,45 @@ Here the costs of \(U_L,U_L^*\) are nonnegative and sum to at most
 \(4JL(1-\cos(2\pi/L))\), since
 \(\|XX+YY\|=2\). The centered vectors therefore have norm tending to one and vanishing energy
 on the orthogonal complement of the full kernel. Thus the spectrum meets every interval \((0,\epsilon)\),
-including at the isotropic antiferromagnet. This proves Theorem~\ref{th:critical} and completes the proof of
+including at the isotropic antiferromagnet. Addition of spectral points
+as in Section~\ref{sec:1.2} gives the whole half-line.
+This proves Theorem~\ref{th:critical} and completes the proof of
 Theorem~\ref{th:main}.
 
-\section{Stability of the two bulk phases}\label{sec:12}
+\section{Stability of the two ordered states}\label{sec:12}
 
-\begin{theorem}[Symmetric perturbations]\label{th:perturb} Fix a compact subset of \(1>x>|y|\)
-in reduced coordinates, with \(R=1\), and a finite range bound. A sufficiently small
-translation-invariant interaction of that range, invariant under the global reversal \(\prod
-X_j\), preserves two distinct pure translation-invariant ordered phases, exchanged by
-reversal, and a common strictly positive lower bound on their GNS gaps. The
-translation-invariant ground states are their mixtures. Smallness can be measured by the sum
-of the norms of perturbation terms incident on the origin. \end{theorem}
-The theorem gives neither a perturbed formula for the polarization or dispersion nor a classification of
-possible perturbed interface representations. The argument needs only periodic estimates of
-the unperturbed model, independently of the moving-wall calculation in Section~\ref{sec:9}.
+A periodic gap above two levels can protect the ordered states while
+leaving the interface question unanswered. A local perturbation can
+mix the one-wall space with configurations having arbitrarily many
+walls. We first control this mixing by an energy bound and then use
+translation in a fixed orientation to rule out a bottom eigenvector.
+
+\begin{theorem}[Symmetric perturbations]\label{th:perturb}
+Fix a compact subset of \(0<x<1,\ -x\le y<x\) in reduced coordinates
+with \(R=1\), an integer period \(q_0\ge1\) and \(\mu>0\). Let \(\Psi\) be a
+self-adjoint interaction of period \(q_0\), invariant under simultaneous
+spin reversal by \(X\), and put
+\[
+ \epsilon=\sup_j\sum_{Y\ni j}|Y|e^{\mu\operatorname{diam}Y}\|\Psi(Y)\|.
+\]
+For sufficiently small \(\epsilon\) the perturbed interaction has
+exactly two pure locally stable states. Both are \(q_0\)-periodic,
+with opposite nonzero longitudinal means at every site, and are
+exchanged by reversal. Every locally stable state is their mixture.
+The two GNS generators have simple kernels and the same gap
+\(\Delta_\Psi\), with
+\[
+             |\Delta_\Psi-2sD_*|\le C\epsilon
+\]
+in Pauli units. The constants are uniform for the fixed data.
+\end{theorem}
+
+The test remains the local commutator inequality, with the perturbed
+commutator now given by a norm-convergent sum. For fixed range and
+period one the smallness condition is equivalent to smallness in the
+sum of norms at the origin. The endpoints excluded from the massive
+region matter. A flat wall energy at \(y=x\) gives a whole kernel,
+and the gap closes at \(x=1,\ y<1\).
 
 \subsection{A relative bound in the aligned coordinates}\label{sec:12.1}
 
@@ -2493,7 +2610,11 @@ such that on large even rings
 \begin{equation}\label{eq:32}
 (1-P)B_N(1-P)\ \ge\ c W_N .
 \end{equation}
-We derive this estimate directly from periodic information.
+We derive this estimate directly from periodic information. Compare
+the energy per excited site in Li and Zou~\cite[Supplement, Section~VI]{liz}
+and Teufel~\cite[Section~4]{teufel}. Counting spins relative to a
+single product would charge the entire interior of a reversed interval.
+The comparison below charges only its ends.
 
 First we explain a useful decomposition. Suppose a reversal-invariant rapid sum on the ring
 leaves the two-constant subspace invariant. Subtract the expectation on one constant, the same
@@ -2558,15 +2679,16 @@ reversed if \(s\ne t\), unchanged if \(s=t\). Weight by the measurement probabil
 joins have matching fixed signs.
 
 The mean of \(W_{2m}\) is exactly \(2(m-1)d\), since the measurement preserves all wall
-probabilities. Thus the new expectation of \(B_{2m}\) is at least
-\[
-b_{2m}(m-1)d/m - o(m^{-b})\,m d
-\]
-for every fixed \(b\), with the following harmless convention for the constant component. Use
-the annihilating approximation to \(B_{2m}\), so its constant columns vanish exactly. The
-difference on the complement is a rapid norm error times the weight of the complement, at most
-\(2(m-1)d\). This lower bound applies to the approximation even when \(d\) is arbitrarily
-small.
+probabilities. The endpoint measurement removes coherence between
+the two constant words. Their diagonal energies are zero by reversal
+and centering, and their span reduces \(B_{2m}\). Thus \eqref{eq:34}
+bounds the new expectation of \(B_{2m}\) below by
+\(b_{2m}(m-1)d/m\). Replacing \(B_{2m}\) by the annihilating
+approximation changes this expectation by at most the norm error
+times the weight off the constants, hence by at most
+\(2(m-1)d\,\|\delta B_{2m}\|\), where \(\delta B_{2m}\) is the
+difference. This keeps the error proportional to \(d\) even at
+arbitrarily low density.
 
 The expectation of that approximation differs from \(2m\langle B_N\rangle/N\) by at most \(C
 d+o(1)d\), with \(C\) independent of \(m\) and \(N\gg m\). Indeed terms disjoint from
@@ -2587,46 +2709,500 @@ not require a channel that duplicates an unknown state.
 
 \subsection{Continuation in the perturbation}\label{sec:12.2}
 
-On a large periodic ring follow the two lowest levels of the physical interaction along the
-straight perturbation path. Work in consistent energy units in \eqref{eq:32}, absorbing a
-bounded positive scale. As long as the separation from the third level is at least half the
-initial uniform lower bound \(g_0\), use \eqref{eq:15} with the single physical Hamiltonian
-and that separation. The filter can be fixed independently of the volume and path length. The
-new rotation commutes with the shift and reversal. Compose with the original rotation so the
-two-level space is again the constant pair.
+Use rings of length divisible by \(2q_0\), periodizing all perturbation
+terms of diameter less than \(N/8\). We work in Pauli units in the
+rest of this section. Thus \eqref{eq:32} is rescaled by \(2s\),
+bounded above and away from zero on our compact set.
 
-The change of the transported Hamiltonian is a rapid interaction of size \(O(\epsilon)\) for
-perturbation strength \(\epsilon\). Indeed its derivative is the conjugate of the interaction
-derivative plus the commutator with the skew generator. The generator is rapid of size
-\(O(\epsilon)\) by Section~\ref{sec:8} applied to the finite-range perturbed Hamiltonian.
-Commuting overlapping supports and truncating the conjugations costs only polynomial factors
-in their diameters. This proof uses the finite-range physical dynamics at every point and
-never requires exponential localization of the transformed interaction.
+Here are the locality details for the enlarged class of interactions.
+The exponential estimate in Section~\ref{sec:8.1} holds with the
+distance multiplied by any fixed \(0<\mu'<\mu\). In the switching
+argument, terms crossing a buffer of radius \(r\) either have diameter
+at least \(r/2\) or are at distance at least \(r/2\) from the test.
+Summing the first group by the interaction norm and the second by
+the commutator bound gives a polynomial in the test length and \(r\)
+times \(e^{C|t|-c r}\), for some \(c>0\). This also bounds the error
+from periodization on windows with such a buffer, after decreasing
+\(c\). These estimates give the infinite dynamics and the local
+core property. Indeed, on compact time intervals evolved local
+observables admit exponentially accurate local approximations.
+Telescoping them converges in graph norm by the linear commutator
+bound of Section~\ref{sec:9.1}. Smearing in time as there gives
+a core. For the filters split the time integral at \(cr/(2C)\).
+When the differentiated interaction itself has a tail, first sum
+terms of diameter at least \(r/4\) by their exponential bound and
+apply the buffer estimate to the shorter ones. All polynomial moments
+of the resulting interaction are finite.
 
-Apply \eqref{eq:33} to this change, subtracting its constant expectation. On the pair only a
-rapid error remains and on the complement its magnitude is at most \(C\epsilon W_N\) plus the
-same rapid error. By \eqref{eq:32} the complementary energy is at least \((1-C\epsilon/c)\)
-times the original complementary energy, up to the rapid error. For small fixed \(\epsilon\)
-and large \(N\) this improves the assumed separation strictly. Continuity proves it to the end
-of the path. The two bottom levels have rapid splitting because the two diagonal expectations
-agree and a short term cannot connect the two words.
+Follow the two lowest physical levels along the path adding
+\(t\Psi\), \(0\le t\le1\). As long as the separation from the third
+level is at least half the initial uniform lower bound, use
+\eqref{eq:15} for this one Hamiltonian with a fixed filter. Compose
+the new rotation with the original one so that the two-level space
+is again the constant pair. The rotations commute with translation
+by \(q_0\) and with reversal.
 
-The limiting transports are automorphisms by Section~\ref{sec:8}. The images of the constant
-products are distinct pure translation-invariant states, locally stable by the finite
-variational inequality with vanishing splitting. In either state the limit of the two-level
-projection on a local excitation contributes just the squared vacuum overlap, since the
-off-diagonal matrix element between the constants tends to zero by locality. Passing the
-finite gap inequality on arbitrary local vectors and using the core of Section~\ref{sec:1}
-proves a simple kernel and a positive GNS gap. The ordered means stay nonzero by the positive
-compact minimum of the unperturbed product and the \(O(\epsilon)\) change of a one-site
-expectation.
+The change of the transported Hamiltonian is a rapid interaction
+of size \(O(\epsilon)\), meaning this bound holds for each fixed
+polynomial moment with its own constant. Its derivative is the
+conjugate of the interaction derivative plus the commutator with
+the skew generator. The generator has rapid bounds of size
+\(O(\epsilon)\) by the preceding estimates. Commuting overlapping
+supports and truncating conjugations cost only polynomial factors in
+their diameters. The same estimates compare common terms on rings
+and on the line.
 
-Finally \eqref{eq:32} persists with a reduced constant and a vanishing scalar error. Periodic
-restrictions of a translation-invariant ground state have bounded excess by the same
-replacement argument with finitely many boundary terms. In the transported coordinates their
-mean wall density vanishes, so every such state is a mixture of the two products there. A
-longitudinal selecting field violates the equal-diagonal step. This completes the proof of
-Theorem~\ref{th:perturb}.
+Apply \eqref{eq:33} to this change, subtracting its constant
+expectation. On the pair only a rapid error remains. On the
+complement the absolute form is at most \(C\epsilon W_N\) plus that
+error. By \eqref{eq:32} the complementary energy is at least
+\(1-C'\epsilon\) times the original complementary energy, up to a
+rapid error. For small \(\epsilon\) and large \(N\) this strictly
+improves the assumed separation, so the continuation reaches \(t=1\).
+The splitting is rapid since the diagonals coincide and no short
+term connects the two constants. Writing \(B_N^\Psi\) for the new
+transported Hamiltonian centered at the mean of the two levels, we
+obtain on the full space
+\[
+ B_N^\Psi\ge c_1W_N-O_b(N^{-b})I,\qquad c_1>0 .
+\]
+
+The limiting automorphism carries the constant words to distinct
+pure periodic ground states by the finite variational inequality.
+The change of any one-site mean is \(O(\epsilon)\) by integration
+of the local commutator with the new generator. The product in
+Section~\ref{sec:9.2} has a positive minimum on our compact set.
+Thus order persists.
+
+For \emph{any} locally stable state the restriction to a ring has
+bounded excess. The replacement proof of Section~\ref{sec:1.2}
+still works since the sum of norms crossing a cut is bounded by
+the exponential moment and the omitted long terms cost
+\(O(N e^{-\mu N/8})\). Align the periods at the cut. The last
+form inequality bounds the expected number of walls in the
+transported restrictions uniformly in \(N\). Passing first to any
+fixed interval and then to the whole line gives finite expected
+wall count in the limiting coordinates. The four word spaces
+therefore suffice, without imposing any periodicity on the state.
+
+\subsection{Forms on the four tail spaces}\label{sec:12.3}
+
+In the transported coordinates let \(W\) count all walls on the
+line. We claim that the unperturbed and perturbed dynamics admit
+implementers \(K_0',K_\Psi'\) on each word space with common form
+domain \(\operatorname{Dom}W^{1/2}\) and
+\begin{equation}\label{eq:35}
+ c_2 W\le K_0'\le C_2 W,\qquad
+ -C_3\epsilon W\le K_\Psi'-K_0'\le C_3\epsilon W .
+\end{equation}
+Here \(K_0'\) is exactly the generator of Section~\ref{sec:9.1}
+multiplied by \(2s\), also for opposite tails.
+
+Use the interval decomposition preceding \eqref{eq:33} on the
+original centered interaction and on the centered change separately.
+The construction is local and linear on each term before the grouped
+columns cancel. Hence their remainders give two fixed families on
+the line by local convergence, periodic with period \(q_0\), whose
+truncations give the centered ring operators up to rapid errors.
+They generate the corresponding commutators on local tests by taking
+the ring limit. Reversal leaves each term invariant. Each term
+annihilates both local constants. Their sums on finite linear
+combinations of words converge in norm, since a contributing interval
+must contain a wall of an input word. Inequality \eqref{eq:33}
+gives both upper form bounds in \eqref{eq:35}.
+
+For equal tails the remaining assertions about \(K_0'\) follow
+by embedding finite sums in periodic rings and using
+\eqref{eq:17} and \eqref{eq:32}. For opposite tails take a normalized
+finite sum \(v\) and a second copy with every sign reversed. Place
+them in two long successive intervals on a periodic ring with
+matching ends. They are independent tensor factors with fixed
+constant buffers at both joins. The wall expectation doubles exactly.
+The expectation of the annihilating family tends to twice its line
+expectation in \(v\), by reversal and the summable interval bounds.
+The expectation of the original transported ring Hamiltonian also
+tends to twice the expectation in \eqref{eq:17}, in the new units.
+Indeed, after subtraction of the constant background, a summand
+away from both fixed regions of possible changes is bounded by a
+rapid function of their distance from its center. Near either region
+it has the same limit as on a twisted ring with distant seam, by
+Section~\ref{sec:8.1}. Summing first on fixed neighborhoods and then
+letting them grow proves the assertion. This comparison fixes even
+the additive constant in the interface energy. Polarization and
+\eqref{eq:32} now give the claimed identification and lower bound on
+the finite-word span.
+
+This span is an operator core for \(K_0'\) by Section~\ref{sec:9.1}
+and a form core for \(W\). Equivalence of the two form norms after
+adding the squared Hilbert norm proves the domain assertion.
+For small \(\epsilon\) the perturbed sum defines a closed nonnegative
+form on the same domain. Its self-adjoint operator implements the
+transported dynamics. Here are details to justify the use of forms.
+A local matrix \(A\) preserves the form domain, since it can change
+only the walls meeting its interval. On the finite span the form
+commutator with \(A\) is the bounded transported derivation
+\(\delta_\Psi'(A)\) by the interval sums. The identity extends by
+form density, so \(A\) preserves the operator domain and
+\([K_\Psi',A]=\delta_\Psi'(A)\) there. It extends to the derivation
+domain by graph approximation as in Section~\ref{sec:9.1}.
+Differentiating the conjugation of a backward evolved test now
+identifies the dynamics.
+
+In an equal-tail space \eqref{eq:35} leaves just its constant vacuum
+at zero. On the orthogonal complement the two Rayleigh quotients
+differ relatively by at most \(C_3\epsilon/c_2\). Taking infima in
+both directions gives the stated gap estimate by Section~\ref{sec:10}
+and compactness. Reversal identifies the two gaps.
+
+\subsection{The bottom of a moving interface}\label{sec:12.4}
+
+Take tails \(+,-\), and let \(T\) shift a word one step to the
+right. The leftmost wall can jump arbitrarily far when two walls
+annihilate. Instead compare the word \(u\) with the step \(u^*\)
+whose last plus is at zero, using
+\[
+ a(u)=\tfrac12\sum_{j\in\mathbb Z}(u_j-u_j^*),\qquad
+ n(u)=\lfloor a(u)/q_0\rfloor .
+\]
+Then \(a(Tu)=a(u)+1\), and changing spins on \(Y\) changes \(a\)
+by at most \(|Y|\). There is no conservation assumption on \(a\).
+Each \(T^{q_0}\)-orbit has exactly one word with \(n=0\).
+Thus this space is \(\ell^2(\mathbb Z;\mathcal F)\), with
+\(\mathcal F\) spanned by the representatives and \(n\) the translation
+coordinate. The one-wall subspace has fiber dimension \(q_0\).
+
+Here \(W\ge I\). For \(i=0,\Psi\), consider the bounded operators
+defined by forms
+\[
+ A_i=W^{-1/2}K_i' W^{-1/2}.
+\]
+In the Fourier variable \(k\) of \(n\) they have smooth
+operator-valued symbols \(A_i(k)\), and
+\[
+        \|A_\Psi-A_0\|_{C^4}\le C\epsilon .
+\]
+Indeed group the interval sums by length \(r\). After weighting,
+the group at length \(r\) has norm at most \(C_b(1+r)^{-b}\) for
+every \(b\) by \eqref{eq:33}, with an extra factor \(\epsilon\)
+for the difference. Its matrix in \(n\) has bandwidth at most
+\(r+1\), and constant block diagonals by periodicity. Each Fourier
+coefficient is a compression between two cells and is bounded by
+the group norm. Four derivatives therefore cost at most
+\(C(1+r)^5\). This argument is independent of the number of
+configurations in a cell. The operator \(W^{-1}\) is constant in
+\(k\).
+
+Put \(m=2sM\), \(G=2sD_*\) and \(e=\inf\sigma K_\Psi'\) in this
+orientation. By \eqref{eq:35}, \(|e-m|\le C\epsilon\).
+Split the fiber into the one-wall space and its orthogonal complement.
+For the unperturbed model this splitting reduces
+\(A_0(k)-m W^{-1}\). The complementary block is uniformly positive.
+Indeed on that subspace \(K_0'\ge m+G\) by Section~\ref{sec:9.1},
+so
+\[
+ K_0'-mI\ \ge\ \frac{G}{m+G}K_0'
+          \ \ge\ \frac{G c_2}{m+G} W .
+\]
+The weighted inequality holds in every fiber by continuity.
+Consequently the complementary block of \(A_\Psi(k)-eW^{-1}\)
+is still uniformly invertible. Let \(D_\Psi(k)\) be the determinant
+of its \(q_0\)-dimensional Schur complement, eliminating this block.
+The inverse and its first four derivatives are uniformly bounded
+by differentiating the inverse identity. Hence \(D_\Psi\) is a real
+function within \(O(\epsilon)\) in \(C^4\) of
+\[
+ D_0(k)=\prod_{j=0}^{q_0-1}
+       \left(\mathcal E\big((k+2\pi j)/q_0\big)-m\right),
+\]
+where \(\mathcal E\) is the one-wall dispersion in Pauli units.
+This product follows by diagonalizing the ordinary shift on the
+\(q_0\) one-wall positions modulo \(q_0\), where \(W=1\).
+
+In fact \eqref{eq:3} and \eqref{eq:14} give a simple dispersion.
+With \(z=2K(\kappa)v/\pi\), integration of \(\operatorname{dn}\)
+gives momentum \(p=\pi/2+\operatorname{am}(z,\kappa)\) modulo \(\pi\).
+Since \(\operatorname{dn}^2=1-\kappa^2\sin^2(\operatorname{am})\),
+\[
+ \mathcal E(p)=m\sqrt{1+\frac{\kappa^2}{(\kappa')^2}\sin^2 p},
+ \qquad \frac{\mathcal E''(0)}2=\frac{m\kappa^2}{2(\kappa')^2}>0 .
+\]
+Thus each zero of \(D_0\) has order two, or order
+four when the two minima have the same image modulo \(2\pi\)
+after multiplication by \(q_0\). The corresponding derivative stays
+strictly positive on a small interval about the zero. Off these
+intervals \(D_0\) is bounded away from zero. The bounds are uniform
+by compactness. For small \(\epsilon\), Rolle's theorem leaves only
+finitely many zeros of \(D_\Psi\), even in the case of coinciding
+minima.
+
+A bottom eigenvector \(v\) would give a nonzero vector \(W^{1/2}v\)
+in the kernel of \(A_\Psi-eW^{-1}\), by testing the eigenvalue
+equation against \(W^{-1/2}\) of arbitrary vectors. Its Fourier
+transform would vanish outside the finite zero set just found,
+which is impossible in \(L^2\). Reversal treats the other orientation.
+The sector test of Section~\ref{sec:1.2} now excludes both interfaces
+from every locally stable state. This proves Theorem~\ref{th:perturb}.
+
+\subsection{Pinning by one weakened bond}\label{sec:12.5}
+
+The periodicity hypothesis has a sharp obstruction. Write \(h_j\) for
+the bond of \(H_{\mathrm{phys}}\) in the reduced gauge. We keep the
+units, orientation and notation \(m,G,\mathcal E\) of
+Section~\ref{sec:12.4}. Set \(\alpha=\mathcal E''(0)/2>0\), also
+the curvature coefficient at \(\pi\) by \eqref{eq:14}.
+
+\begin{theorem}[One weakened bond]\label{th:pin}
+At each point \(0<x<1,\ -x\le y<x\), replacing \(h_0\) by
+\((1-t)h_0\) for all sufficiently small \(t>0\) produces locally
+stable interface states of both orientations. In each opposite-tail
+space the bottom is an isolated eigenvalue of finite multiplicity.
+After subtraction of the common change of the vacuum energy it is
+\[
+       m-\frac{\lambda^2}{4\alpha}\,t^2+o(t^2),
+       \qquad \lambda\ge m>0 ,
+\]
+where the two-by-two matrix defining \(\lambda\) is given below.
+All ground states are mixtures of the two perturbed vacuum states
+and vector states on these two interface eigenspaces.
+\end{theorem}
+
+\begin{proof}
+We first remove the change of the vacuum near the defect. This
+step is needed even for a perturbation supported on two spins.
+Otherwise the defect can create a local excitation while the wall
+is arbitrarily far away.
+
+Write \(K=K_0'\), and in the aligned coordinates put
+\[
+ b=\alpha_{K_0}(h_0)-\omega_+(h_0)I ,
+\]
+where \(\omega_+\) is the physical positive phase. The same centering
+works in the other vacuum. The notation \(\alpha_{K_0}\) denotes the
+transport of Section~\ref{sec:8.1}, with the fixed cutoff used in
+Section~\ref{sec:9.1}. In each word space the perturbed implementer
+is \(K-tb\) up to a scalar. These four spaces still suffice, since a
+bounded defect adds at most \(2t\|h_0\|\) to the replacement bound
+for the unperturbed energy and \eqref{eq:32} applies.
+
+In the equal-tail spaces the zero eigenvalues continue to simple
+isolated eigenvalues \(\ell_t\) by bounded perturbation theory.
+They agree by reversal and \(\ell'_0=0\). The physical vacuum
+energy change is \(-t\omega_+(h_0)+\ell_t\).
+There is a common unitary
+\(U_t\) in the aligned quasi-local algebra, \(U_0=I\), carrying
+each vacuum to its continued line. In all four spaces
+\[
+ U_t^*(K-tb)U_t-\ell_t I=K+B_t ,
+\]
+where \(B_t/t\) is uniformly rapidly localized about the origin,
+commutes with reversal as an observable and annihilates both vacua.
+More precisely, with \(D_t=U'_tU_t^*\),
+\[
+ B_t/t\ \longrightarrow\ -b+[K,D_0]\quad\text{in norm}.
+\]
+
+To see this, use the single-charge filter of \eqref{eq:15} with
+cutoff below half the vacuum gap on the observable \(-b\), evolved
+by \(K-tb\). The filtered integral belongs to the algebra and uses
+the same dynamics in each sector. Its matrix elements from the
+vacuum eigenline to its complement are those of the derivative of
+the line projection, by integrating the multiplier against the
+spectral measure of the complement. This proves the transport
+identity by differentiating the isolated projection. The generator
+\(D_t\) is norm continuous by the bounded perturbation formula and
+integrability of the filter. It is uniformly rapidly localized by
+Section~\ref{sec:8.1}, applying the finite-range evolution in
+physical coordinates and transporting back. Its commutator with
+\(K\) has the same properties by telescoping local approximants
+and using the linear commutator estimate. Integration gives the
+same localization for \(U_t-I\). Differentiating the conjugation
+now gives the stated properties of \(B_t\), including the norm
+limit, by integrating
+\(U_t^*(-b+[K-tb,D_t])U_t-\ell'_t I\).
+All commutators here are bounded on the common operator domain.
+
+Let \(P_1\) project onto the one-wall space, with basis \(|j\rangle\)
+for the wall just after \(j\), and let \(Q_1=I-P_1\).
+For every \(a>0\),
+\[
+ \|B_t|j\rangle\|\le C_a t(1+|j|)^{-a}.
+\]
+Indeed a truncation to half that distance sees a constant word and
+its norm on this word is bounded by its error on the corresponding
+vacuum. Thus \(B_tP_1\) is compact. The complementary block of
+\(K+B_t\) is at least \(m+G/2\) for small \(t\). The essential
+spectrum therefore starts at \(m\), by compact perturbation of the
+direct sum of the original one-wall block and the new complementary
+block.
+
+For \(\delta>0\), positivity of \(K+B_t-m+\delta\) is equivalent
+by elimination of \(Q_1\) to
+\[
+ R_\delta^{-1}-t V_{t,\delta}\ge0,\qquad
+ R_\delta=(\mathcal E-m+\delta)^{-1}
+\]
+on the one-wall space, with the last expression in Fourier variables.
+Writing \(L=K+B_t-m+\delta\), the effective attraction is
+\[
+ t V_{t,\delta}=-P_1B_tP_1+
+    P_1B_tQ_1 (Q_1 L Q_1)^{-1}Q_1 B_t P_1 .
+\]
+The inverse is on the complementary space. With the diagonal weight
+\(w_j=(1+|j|)^{-4}\), write \(V_{t,\delta}=w C_{t,\delta} w\).
+Then \(C_{t,\delta}\to C_0\) in norm as \(t\downarrow0\), uniformly
+for \(\delta\ge0\) (use the complementary inverse also at zero), where
+\[
+ w C_0 w=P_1(b-[K,D_0])P_1 .
+\]
+In fact the first block divided by \(t\) has entries bounded by
+a rapid function of \(\max(|i|,|j|)\) by the column estimate and
+self-adjointness. The second after division is \(O(t)\) times
+rapid bounds in both indices. Entrywise convergence therefore
+suffices even after removing the two weights. The resolvent identity
+in the complementary block also gives
+\(\|C_{t,\delta}-C_{t,\delta'}\|\le C t|\delta-\delta'|\).
+
+For \(p=0,\pi\) put \(u_p(j)=w_j e^{ipj}\) and set
+\[
+ \lambda=\lambda_{\max}
+       \big[\langle u_p,C_0 u_{p'}\rangle\big]_{p,p'=0,\pi}.
+\]
+In fact, writing \(b_{ij}=\langle i|b|j\rangle\), this matrix is
+\[
+ \begin{pmatrix}m&\beta\\\overline\beta&m\end{pmatrix},
+ \qquad \beta=\sum_{i,j}(-1)^j b_{ij},\qquad \lambda=m+|\beta|.
+\]
+To see this, the one-wall compression of \(b\) has absolutely
+summable entries. For a wall far from the origin its diagonal is
+rapidly small by centering, and a truncated test cannot move that
+wall. The same holds for \(D_0\) after subtracting its common
+vacuum expectation. Since \(K\) reduces \(P_1\) and has an absolutely
+summable convolution kernel there, the double Fourier sum of the
+compressed commutator contains the factor
+\(\mathcal E(p)-\mathcal E(p')=0\) at all four pairs of minima.
+For either diagonal entry Section~\ref{sec:9.1} gives
+\[
+ \sum_{i,j} e^{ip(j-i)} b_{ij}
+ =\sum_r e^{ipr}\sum_l\langle 0|T^l b T^{-l}|r\rangle
+ =\sum_r e^{ipr}\langle 0|K|r\rangle=m.
+\]
+Here \(|0\rangle\) denotes a wall, and the middle equality uses
+the constant-background subtraction in \eqref{eq:17}.
+
+We give the reduction at the edge in a form which counts even
+levels with vanishing leading binding coefficient. Let
+\(U:\mathbb C^2\to\ell^2(\mathbb Z)\) have columns \(u_0,u_\pi\).
+For \(0<r\le1\) write
+\[
+ wR_{r^2}w=\frac{UU^*}{2\sqrt\alpha\,r}+F_r .
+\]
+Then \(F_r\) extends to a Lipschitz family on \([0,1]\) in operator
+norm. To see this, split the integral with measure \(dk/(2\pi)\)
+into small symmetric neighborhoods of \(p=0,\pi\) and their
+complement. The dispersion in Section~\ref{sec:12.4} is analytic
+and even about each minimum. Write
+\(d(z)=\mathcal E(p+z)-m=\alpha z^2+O(z^4)\). For the entry with
+\(n=i-j\), factor out \(e^{ipn}\) and use the even part
+\(\cos(nz)\). Subtract the integral of
+\((\alpha z^2+r^2)^{-1}\) over the whole real line with the same
+measure. This gives exactly the displayed singular part after
+weighting and summing over the two minima. On the small interval
+the derivative in \(r\) of the remaining integrand is bounded by
+\[
+ C r\left(\frac{n^2 z^2}{(z^2+r^2)^2}
+                  +\frac{z^4}{(z^2+r^2)^3}\right).
+\]
+Its integral is \(O(1+n^2)\). The pieces away from the minima have
+bounded integrated derivatives. Multiplication by \(w_iw_j\) gives
+a square-summable majorant, proving the assertion.
+
+Put \(C=C_{t,r^2}\) and define the Hermitian matrix
+\[
+ H_t(r)=U^* C(I-t F_r C)^{-1}U .
+\]
+The inverse exists by the norm bound. The identity
+\(C(I-t F_r C)^{-1}=(I-t C F_r)^{-1}C\) gives self-adjointness.
+The matrix is uniformly Lipschitz in \(r\) for small \(t\)
+and converges uniformly to \(U^* C_0 U\).
+
+At energy \(m-r^2\) eliminate the complementary space. For the
+one-wall component \(v\) the equation in \(x=wv\) becomes
+\[
+ x=t\,wR_{r^2}w Cx .
+\]
+Thus \(a=U^* Cx\) satisfies
+\(2\sqrt\alpha\,r a=tH_t(r)a\). Conversely recover
+\(x=t(I-tF_r C)^{-1}Ua/(2\sqrt\alpha\,r)\), then
+\(v=tR_{r^2}w Cx\), and finally
+\(y=-(Q_1LQ_1)^{-1}Q_1B_t P_1 v\) in the complementary operator
+domain. Thus \(U_t(v+y)\) is the eigenvector before conjugation.
+These maps identify the kernels, with no orthogonality assumption
+on the columns of \(U\).
+
+Write \(\mu_j(r)\) for the two eigenvalues of \(H_t(r)\) in
+decreasing order. They inherit its Lipschitz bound. For small
+\(t>0\), each \(2\sqrt\alpha\,r-t\mu_j(r)\) is strictly increasing
+and positive at \(1\). It has a root in \((0,1)\) exactly when
+\(\mu_j(0)>0\), and coincident roots count twice. There are no
+deeper levels since \(\|B_t\|=O(t)\). Each such root satisfies
+\[
+ r=\frac{t\mu_j(0)}{2\sqrt\alpha}\,(1+O(t)).
+\]
+The largest root therefore gives the asserted expansion since
+\(\mu_1(0)\to m+|\beta|\). The sector argument of
+Section~\ref{sec:1.2} now gives the ground states, and reversal
+gives the other orientation.
+\end{proof}
+
+\begin{corollary}[Local defects]\label{cor:defect}
+In the same parameter region perturb by \(-tV\) for a fixed
+self-adjoint local observable \(V\) invariant under reversal.
+Construct \(H_t\) as above with \(V\) in place of \(h_0\).
+For \(t>0\) sufficiently small depending on the parameter point
+and \(V\), the number of eigenvalues below \(m\) in each interface
+space, counted with multiplicity after vacuum subtraction, is the
+number of positive eigenvalues of \(H_t(0)\). The edge \(m\) is
+never an eigenvalue. Thus interfaces contribute ground states
+precisely when \(\mu_1(0)>0\), and only the lowest eigenspace in
+each orientation contributes.
+\end{corollary}
+
+\begin{proof}
+The entire reduction uses only locality, self-adjointness and
+reversal, apart from the evaluation of the two diagonal entries.
+To exclude an eigenvector at \(m\), put \(C=C_{t,0}\). Its
+one-wall component would satisfy
+\((\mathcal E-m)v=t w Cx\), \(x=wv\).
+The Fourier transform of \(w Cx\) is continuous and must vanish at
+both quadratic zeros since \(v\) is square integrable. Thus
+\(U^* Cx=0\). Apply \(wR_{r^2}\) and let \(r\downarrow0\).
+Since \(R_{r^2}(\mathcal E-m)\to I\) strongly, this gives
+\(x=tF_0 Cx\). For small \(t\) this forces \(x=0\), and the
+complementary inverse then excludes the eigenvector.
+\end{proof}
+
+In this test the limiting largest eigenvalue is
+\[
+ \Lambda=\lim_{t\downarrow0}\mu_1(0)
+ =\lambda_{\max}
+ \left[\sum_{i,j}e^{i(p'j-pi)}b_{ij}\right]_{p,p'\in\{0,\pi\}},
+\]
+since the commutator drops out at both minima. A strict sign
+decides binding for all small \(t\). At zero the exact matrix
+\(H_t(0)\) is needed.
+
+In particular for \(V=\sum_l c_l h_l\) with finitely many real
+coefficients, translation multiplies the off-diagonal entry at
+the minima by \((-1)^l\) and preserves the diagonal. Hence
+\[
+ \Lambda=m\sum_l c_l+|\beta|\left|\sum_l(-1)^l c_l\right|.
+\]
+Every nonzero nonnegative profile binds. For two adjacent bonds
+with \(c_0=c_1=1/2\) and all other coefficients zero the binding
+energy is \(m^2t^2/(4\alpha)+o(t^2)\), independent of \(\beta\).
+In this example both eigenvalues of \(H_t(0)\) tend to \(m\),
+so each orientation has two eigenvalues counting multiplicity.
+The common leading coefficient does not decide whether they coincide.
 
 \appendix
 \renewcommand{\theequation}{A.\arabic{equation}}
@@ -3159,6 +3735,12 @@ Spontaneous polarization of the eight-vertex model.
 \emph{J. Phys. C: Solid State Phys.} \textbf{7} (1974), no.~22, L403--L406.
 \doi{10.1088/0022-3719/7/22/003}.
 
+\bibitem{dk}
+N.~Datta and T.~Kennedy.
+Instability of interfaces in the antiferromagnetic XXZ chain at zero temperature.
+\emph{Commun. Math. Phys.} \textbf{236} (2003), no.~3, 477--511.
+\doi{10.1007/s00220-003-0826-4}.
+
 \bibitem{dcst}
 H.~Duminil-Copin, V.~Sidoravicius and V.~Tassion.
 Continuity of the phase transition for planar random-cluster and Potts
@@ -3179,12 +3761,25 @@ Correlation length and unusual corrections to entanglement entropy.
 The equation numbers used in Appendix~\ref{sec:B} are those of the
 \href{https://arxiv.org/abs/1201.6367}{open manuscript}.
 
+\bibitem{hs}
+C.~Hainzl and R.~Seiringer.
+Asymptotic behavior of eigenvalues of Schr\"odinger type operators
+with degenerate kinetic energy.
+\emph{Math. Nachr.} \textbf{283} (2010), no.~3, 489--499.
+\doi{10.1002/mana.200810195}.
+
 \bibitem{hw}
 M.~B. Hastings and X.-G. Wen.
 Quasiadiabatic continuation of quantum states: The stability of topological
 ground-state degeneracy and emergent gauge invariance.
 \emph{Phys. Rev. B} \textbf{72} (2005), no.~4, 045141.
 \doi{10.1103/PhysRevB.72.045141}.
+
+\bibitem{jmn}
+M.~Jimbo, T.~Miwa and A.~Nakayashiki.
+Difference equations for the correlation functions of the eight-vertex model.
+\emph{J. Phys. A: Math. Gen.} \textbf{26} (1993), no.~9, 2199--2209.
+\doi{10.1088/0305-4470/26/9/015}.
 
 \bibitem{jkm}
 J.~D. Johnson, S.~Krinsky and B.~M. McCoy.
@@ -3235,10 +3830,15 @@ On ground states of the one-dimensional ferromagnetic XXZ model.
 \emph{Lett. Math. Phys.} \textbf{37} (1996), no.~4, 397--403.
 \doi{10.1007/BF00312671}.
 
+\bibitem{matanti}
+T.~Matsui.
+On the absence of non-periodic ground states for the antiferromagnetic XXZ model.
+\emph{Commun. Math. Phys.} \textbf{253} (2005), no.~3, 585--609.
+\doi{10.1007/s00220-004-1236-y}.
+
 \bibitem{oaistrip}
-OpenAI.
 \href{https://github.com/openai/math/blob/main/preprints/Self-dual-random-cluster-interfaces-below-one-September-23-2026/paper.pdf}{Self-dual random-cluster interfaces below one}.
-OpenAI Math Release preprint, September 23, 2026, Section~7.
+Math Release preprint, September 23, 2026, Section~7.
 
 \bibitem{pei}
 Y.~R. Pei. Spin correlations of the critical XXZ chain in imaginary time.
@@ -3247,18 +3847,29 @@ Preprint (2026). \doi{10.5281/zenodo.25620613}.
 \bibitem{hh}
 Q.~Peng and P.~Wu.
 Gibbs measures for the hard-hexagon model at all activities.
-Zenodo (2026). \doi{10.5281/zenodo.25768282}.
+Zenodo (2026). \doi{10.5281/zenodo.25770081}.
 
 \bibitem{pw}
 Q.~Peng and P.~Wu.
 Gibbs measures and spontaneous polarization in the symmetric eight-vertex model.
-Preprint \#322, v1.0.2. Zenodo (2026). \doi{10.5281/zenodo.25769011}.
+Zenodo (2026). \doi{10.5281/zenodo.25769011}.
+
+\bibitem{ryan}
+K.~Ryan.
+The spin-\(1/2\) Heisenberg XXZ chain and the Lorentz mirror model with loop weight 2.
+Preprint (2026). \arxiv{2608.21306}.
 
 \bibitem{santana}
 F.~T. Sant'Ana.
 XY-anisotropy dependence of the spontaneous staggered magnetization
 of the gapped XYZ spin-\(1/2\) chain.
 Preprint (2026). \arxiv{2610.12798}.
+
+\bibitem{simon}
+B.~Simon.
+The bound state of weakly coupled Schr\"odinger operators in one and two dimensions.
+\emph{Ann. Phys.} \textbf{97} (1976), no.~2, 279--288.
+\doi{10.1016/0003-4916(76)90038-5}.
 
 \bibitem{stormer}
 E.~St{\o}rmer.
@@ -3272,6 +3883,17 @@ The Lieb--Schultz--Mattis theorem. A topological point of view.
 In \emph{The Physics and Mathematics of Elliott Lieb}, vol.~2,
 405--446. EMS Press, 2022.
 \doi{10.4171/90-2/46}. \arxiv{2202.06243}.
+
+\bibitem{teufel}
+S.~Teufel.
+Local determination of low-energy states and gap stability in quantum spin chains.
+Preprint (2026). \arxiv{2612.37712}.
+
+\bibitem{torre}
+G.~Torre, V.~Mari\'c, F.~Franchini and S.~M. Giampaolo.
+Effects of defects in the XY chain with frustrated boundary conditions.
+\emph{Phys. Rev. B} \textbf{103} (2021), no.~1, 014429.
+\doi{10.1103/PhysRevB.103.014429}.
 
 \bibitem{xin}
 Z.~Xin, J.~Cao, W.-L. Yang and Y.~Wang.

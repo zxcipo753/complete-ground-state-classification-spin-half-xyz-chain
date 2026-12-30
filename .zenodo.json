@@ -2,7 +2,7 @@
   "title": "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "We classify the locally stable ground states of the two-sided spin-half XYZ chain for every real nearest-neighbor coupling triple at zero field. Stability is tested against every local matrix. On the critical XXZ face with equal positive transverse couplings J and −1 ≤ Jz/J < 1, the ground state is unique and pure. Its GNS Hamiltonian has a simple zero and positive spectrum arbitrarily close to zero. A recovery channel places the exact restriction of an arbitrary locally stable state on rings of vanishing total excess energy. In the massive region with unequal transverse couplings, joint spectral transport reduces the possible tails to configurations with finitely many walls. The one-wall dispersion excludes interface ground vectors. The two ordered pure states have a common spectral threshold determined by a bound pair or by two separated walls. On the easy-axis ferromagnetic face the ground states include the oriented kink and antikink kernels, with gap 4(Jz − Jx) in Pauli units. At ferromagnetic isotropy the pure ground states are aligned products and the positive spectrum is gapless. We also establish stability of the two ordered bulk phases under small symmetric finite-range perturbations on compact subsets of the massive interior.",
+  "description": "We classify all locally stable ground states of the zero-field spin-half XYZ chain on the line for every real nearest-neighbor coupling triple. We determine the bottom of the positive spectrum above the full GNS kernel whenever this spectrum is nonempty in a pure ground-state representation. On the critical XXZ face with equal positive transverse couplings J and −1 ≤ Jz/J < 1, the unique ground state is pure, with simple zero and spectrum [0,∞). In the reduced region Jz > Jx > 0 and −Jx ≤ Jy < Jx, the two ordered pure states have a common positive gap. Its lower edge belongs to the continuous spectrum. The two-state classification persists under small exponentially decaying perturbations of any fixed period that preserve spin reversal. An arbitrarily weak local reduction of a bond pins interfaces of either orientation, with a quadratic binding law. For each fixed local defect preserving spin reversal and sufficiently small positive coupling, a two-by-two matrix counts the bound levels below the interface continuum. On the easy-axis ferromagnetic face the ground states include the kink and antikink kernels.",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -24,6 +24,7 @@
     "ground states",
     "GNS spectral gap",
     "transfer matrices",
-    "kink states"
+    "kink states",
+    "interface pinning"
   ]
 }

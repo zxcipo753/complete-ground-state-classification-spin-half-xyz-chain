@@ -1,6 +1,6 @@
 """Finite consistency tests for the two-sided spin-half XYZ chain.
 The tests do not decide infinite-volume convergence, purity or spectral gaps.
-Run with OMP_NUM_THREADS=1 python3 -I -B verify.py.
+Run with python3 -B -W error verify.py.
 """
 from fractions import Fraction as Q
 import cmath

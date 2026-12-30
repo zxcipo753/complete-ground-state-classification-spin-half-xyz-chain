@@ -1,9 +1,11 @@
 # Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
-December 30, 2026 · v1.0.1 · [Repository](https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain) · [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Qian Peng and Peiwei Wu  
+December 30, 2026 · [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff)
+[LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/complete-ground-state-classification-spin-half-xyz-chain)
+
+The [previously published manuscript](https://doi.org/10.5281/zenodo.25771126) predates the results on periodic perturbations of the full ground-state space and pinning by local defects in this revision.
 
 ## Ground states on the line
 
@@ -26,24 +28,26 @@ Theorem 1.1 lists all pure ground states. Their weak-star closed convex hull giv
 
 At zero coupling every state qualifies and there is no positive spectrum. Sections 4 and 10 give the parameters and the scale of the bulk edge. Sections 2–10 use the half-Hamiltonian before the additional rescaling by $s$ in the transfer calculation. The table restores Pauli units. For example, the easy-axis wall gap at $(4,4,5)$ is $4$. The free massive line gives $4(Z_0-X_0)$.
 
+In the first two rows the positive edge belongs to the continuous spectrum. In both gapless rows the full spectrum is $[0,\infty)$.
+
 ## Reading the proof
 
 - Sections 2 and 3 recover the [ferromagnetic classification](https://doi.org/10.4310/ATMP.1998.v2.n3.a4) and the [four-sector gap](https://doi.org/10.1023/A:1007351803403).
 - Sections 4–10 and Appendix A control the periodic doublet, the twisted one-wall band, the allowed tails, the one-site polarization and the two mechanisms for the bulk edge. Appendix B compares energy conventions.
 - Section 11 treats $J_x=J_y=J>0$ and $-1\leq J_z/J<1$, including the known free point. The proof allows arbitrary local competitors, including charged and nonperiodic ones. It gives no rate for finite windows and no tent response bound.
-- Section 12 proves stability of the ordered bulk phases and a positive lower bound on their gaps under small symmetric perturbations of fixed range on compact interior sets. It leaves possible perturbed interface states open.
+- Theorem 12.1 treats the first two rows on compact parameter sets at $R=1$. For each fixed period and exponential decay rate, sufficiently small interactions preserving spin reversal by $X$ leave exactly two pure locally stable states, even when competitors have no imposed periodicity. The common gap changes by at most a constant times the interaction norm.
+- Theorem 12.2 shows that weakening one bond by a small fraction $t>0$ pins interfaces of both orientations. The binding energy is asymptotic to $(m+|\beta|)^2t^2/(4\alpha)$, where $m$ is the minimum one-wall energy and $\alpha$ is the quadratic coefficient of its dispersion. Corollary 12.3 counts all levels below the interface continuum for a fixed local reversal-invariant defect at sufficiently small coupling. The exact test uses the perturbed matrix at threshold, including when the first-order test is inconclusive.
 
-For $-1<u=J_z/J<1$ the only result imported from [Peng and Wu, #322 v1.0.2](https://doi.org/10.5281/zenodo.25769011) is uniqueness of the full-plane arrow Gibbs law at positive critical weights, with no symmetry assumption (opening Theorem, item 1). Section 11.2 obtains the row norm lower bound directly from finite elliptic matrices. Sections 11.3 and 11.4 use arrow uniqueness to identify a conditioned row and to prove purity. The zero-weight endpoint $u=-1$ uses the [square-lattice random-cluster continuity theorem](https://doi.org/10.1007/s00220-016-2759-8).
+For $-1<u=J_z/J<1$ the only result imported from [Peng and Wu, *Gibbs measures and spontaneous polarization in the symmetric eight-vertex model*](https://doi.org/10.5281/zenodo.25769011) is uniqueness of the full-plane arrow Gibbs law at positive critical weights, with no symmetry assumption (opening Theorem, item 1). Section 11.2 obtains the row norm lower bound directly from finite elliptic matrices. Sections 11.3 and 11.4 use arrow uniqueness to identify a conditioned row and to prove purity. The zero-weight endpoint $u=-1$ uses the [square-lattice random-cluster continuity theorem](https://doi.org/10.1007/s00220-016-2759-8).
 
 [Li and Zou, Lemmas XI.9–XI.10](https://arxiv.org/abs/2611.06528) give a quantitative exact-marginal construction. [Section 8.3 of *Periodic gaps, bulk uniqueness and boundary stability in quantum spin chains*](https://github.com/LUOLINGc325/EDGE-Public/blob/e3abadc15d8c68c79dcc1ee24cc76395e9fd575a/papers/spin-one-bulk-uniqueness/paper.md) applies it to two buffers under a uniform periodic gap. Section 11.5 gives an independent vectorization argument and uses [universal recovery for partial trace](https://doi.org/10.1007/s00023-018-0716-0) to handle arbitrary locally stable states without assuming a gap or translation invariance.
 
 ## Reproduction
 
-Run the following commands from the repository root. The program uses only the Python standard library.
+The article is self-contained as a LaTeX source file with an embedded bibliography. Compile `main.tex` with Tectonic. The companion program uses only the Python standard library.
 
 ~~~sh
-tectonic main.tex
-OMP_NUM_THREADS=1 python3 -I -B verify.py
+python3 -B -W error verify.py
 ~~~
 
 If the distribution includes `SHA256SUMS.txt`, check the files before rebuilding. A fresh PDF can differ in its build metadata.
