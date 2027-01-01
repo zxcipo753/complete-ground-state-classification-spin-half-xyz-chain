@@ -1,6 +1,6 @@
 """Finite consistency tests for the two-sided spin-half XYZ chain.
 The tests do not decide infinite-volume convergence, purity or spectral gaps.
-Run with python3 -B -W error verify.py.
+Run with python3 -I -B -W error verify.py.
 """
 from fractions import Fraction as Q
 import cmath
@@ -95,7 +95,7 @@ def critical(t, r):
 
 
 def spin_energy(n, u, p):
-    # H_N in (18), integer-scaled. Twist by X acting on one seam end.
+    # H_N in the rotated Pauli convention, integer-scaled. Twist by X acting on one seam end.
     d = u.denominator
     h = [[0]*(1 << n) for _ in range(1 << n)]
     for x in range(1 << n):
@@ -139,6 +139,16 @@ def ring_tests():
             check(trp(a) == row(n, gate_int(*gt, gates[0][0][0]), p),
                   "crossing")
             s = row(n, gate(1, 0, 0), p)
+            flip = (1 << n)-1
+            check(all(a[i][j] == a[flip ^ i][flip ^ j]
+                      for i, j in product(range(1 << n), repeat=2)),
+                  "total reversal on both seams")
+            if p == 0:
+                mirror = [sum(bit(i, k) << (n-k-1) for k in range(n))
+                          for i in range(1 << n)]
+                check(all(a[i][j] == a[mirror[j]][mirror[i]]
+                          for i, j in product(range(1 << n), repeat=2)),
+                      "periodic reflection transposes the row")
             h = spin_energy(n, u, p)
             ht = [r[:] for r in h]
             for j in range(1 << n):
@@ -153,6 +163,7 @@ def ring_tests():
             check(trace_power(row(4, g), 6) == trace_power(row(6, g), 4),
                   "rotation including non-symmetric row")
             rot += 1
+    check((jets, comm, rot) == (16, 64, 8), "ring test totals")
     print("exact: %d shift-removed insertions for H_{N,p} + N I (given local "
           "derivatives in units of b), %d commutators, %d rotations"
           % (jets, comm, rot))
@@ -230,7 +241,8 @@ def loop_check(n, m):
         check(twice_g in (0, 2), ("FK torus genus", mask))
         counts[twice_g//2] += 1
         total += 1 << loops
-    check(all(counts), "both genus classes visited")
+    expected = {(2, 4): ([191, 65], 1344), (4, 4): ([45107, 20429], 573696)}
+    check((counts, total) == expected[n, m], "genus counts and signed-loop sum")
     pm = critical(Q(0), Q(1, 2))
     check(total == trace_power(row(n, pm), m), "loop trace")
     print("exact: %dx%d turns, genus counts %s, signed-loop sum %d"
@@ -266,6 +278,7 @@ def orbit_tests():
                             unseen.remove(y)
                             stack.append(y)
             check(len(labels) == (n+1 if iso else 2), "orbit count")
+    check(tests == 4088, "move-orbit count")
     print("exact: elementary-move orbit labels on %d words" % tests)
 
 
@@ -304,6 +317,11 @@ def tightness_tests():
                     return sum(bit(x, i) ^ bit(x, (i+1) % n) ^
                                (p if i == n-1 else 0) for i in range(n))
                 check(count(w) == count(s) and count(w) % 2 == p, "seam shift")
+            walls = [bit(w, i) ^ bit(w, (i+1) % n) for i in range(n)]
+            for r in range((n-2)//2+1):
+                windows = sum(any(walls[(i+j) % n] for j in range(-r, r+1))
+                              for i in range(n))
+                check(windows <= (2*r+1)*sum(walls), "wall density on windows")
             diff = bit(w, 0) ^ bit(w, n-1)
             copy = w ^ (((1 << n)-1) if diff else 0)
             both = w | (copy << n)
@@ -311,7 +329,42 @@ def tightness_tests():
             check(wc == 2*sum(bit(w, i) ^ bit(w, i+1) for i in range(n-1)),
                   "two joined copies")
     print("exact: signed singleton column cancellation, guards and residual "
-          "support, shifted seams, matched joins")
+          "support, wall windows, shifted seams, matched joins")
+
+
+def classification_tests():
+    # Exercise all sign choices, ties of the two largest magnitudes,
+    # and the zero rule. Labels here are the six rows of Theorem 1.1.
+    seen = set()
+    for triple in product(range(-3, 4), repeat=3):
+        jy, jx, jz = sorted(triple, key=abs)
+        R = abs(jz)
+        if not R:
+            check(triple == (0, 0, 0), "zero interaction")
+            continue
+        sx, sz = (-1 if j < 0 else 1 for j in (jx, jz))
+        x, y = Q(sx*jx, R), Q(sx*sz*jy, R)
+        check(1 >= x >= abs(y) and R**3*x*y == jx*jy*jz, "signed axes")
+        regions = (1 > x > abs(y), 0 < x < 1 and y == -x,
+                   0 < x < 1 and y == x, x == y == 0,
+                   x == 1 and -1 <= y < 1, x == y == 1)
+        check(sum(regions) == 1, "classification partition")
+        label = regions.index(True)+1
+        seen.add(label)
+        if label == 1:
+            c2, C0 = (x+y)/(x-y), 2/(x-y)
+            check((C0*C0-1-c2*c2)/c2 > 2, "elliptic root")
+            check((c2 > 1) == (y > 0) and (c2 == 1) == (y == 0),
+                  "bound pair and free line")
+        elif label == 2:
+            check(1/x > 1 and R**2-(R*x)**2 > 0, "trigonometric scale")
+        elif label in (3, 4, 6):
+            # Fourier symbol of the one-spin hopping operator, in Pauli units.
+            check(2*(2*R-2*abs(jx)) == 4*R*(1-x), "wall and isotropic gaps")
+        else:
+            check(0 < 1-y <= 2, "critical flip, including u=-1")
+    check(seen == set(range(1, 7)), "all six parameter rows")
+    print("exact: signed coupling reduction, six regions and zero interaction")
 
 
 def projection_tests():
@@ -324,7 +377,14 @@ def projection_tests():
         check(mm(p, p) == p, "rank-one block")
         a, b = kron(p, eye), kron(eye, p)
         check(mm(mm(a, b), a) == scale((x/(2*z))**2, a), "overlap")
+        check(4*z*(1-x/z) == 4*(z-x) > 0, "easy-axis Pauli gap")
+        if t == 0:
+            check(4*(z-x) == 4*z, "Ising gap")
         if t == Q(1, 2):
+            check(scale(4, m)[1][1:3] == [8, -4] and
+                  scale(4, m)[2][1:3] == [-4, 2], "half-Hamiltonian")
+            check(2*4*(z-x) == 2 and 4*4*(z-x) == 4, "example thresholds")
+            check((z-h)/x == t and (1-t*t)/(1+t*t) == Q(3, 5), "wall profile")
             check(scale(8, m)[1][1:3] == [16, -8] and
                   scale(8, m)[2][1:3] == [-8, 4], "Pauli conversion")
     # rational endpoint and exact test of the gate reflection
@@ -338,7 +398,8 @@ def projection_tests():
 
 
 def elimination():
-    # Equations (9) and (11), including M^2=-1 at the flip seam.
+    cases = 0
+    # Two- and three-step elimination, including M^2=-1 at the flip seam.
     for p in (0, 1):
         m2 = (-1)**p
 
@@ -349,6 +410,7 @@ def elimination():
             return tuple(sum(a*w[i] for a, w in terms) for i in (0, 1))
 
         for k in range(1, 19):
+            cases += 1
             A = [Q(i+k, i+2) for i in range(3)]
             B = [m2*Q(i+2*k+1, i+1) for i in range(3)]
             L = [Q(i-k, 4+i) for i in range(3)]
@@ -356,14 +418,15 @@ def elimination():
             for i in range(3):
                 V[i+1] = lin((m2*L[i]/A[i], M(V[i])), (-B[i]/A[i], V[i-1]))
             check(lin((L[0]*L[1]-m2*A[0]*B[1], V[0])) ==
-                  lin((B[0]*L[1], M(V[-1])), (m2*A[0]*A[1], V[2])), "(9)")
+                  lin((B[0]*L[1], M(V[-1])), (m2*A[0]*A[1], V[2])), "two-step elimination")
             left = L[0]*L[1]*L[2]-m2*(L[0]*A[1]*B[2]+L[2]*B[1]*A[0])
             check(lin((left, V[1])) ==
-                  lin((m2*L[0]*A[1]*A[2], V[3]), (m2*L[2]*B[1]*B[0], V[-1])), "(11)")
-    print("exact: both scalar eliminations in 36 vector recurrences")
+                  lin((m2*L[0]*A[1]*A[2], V[3]), (m2*L[2]*B[1]*B[0], V[-1])), "three-step elimination")
+    check(cases == 36, "elimination count")
+    print("exact: both scalar eliminations in %d vector recurrences" % cases)
 
 
-def correction_and_localization():
+def correction_tests():
     # Take R=d=diag(1,0) in Section 11.5. The real examples use fractions.
     # The complex example uses only exactly representable dyadic entries.
     projector = [[1, 0], [0, 0]]
@@ -437,6 +500,236 @@ def correction_and_localization():
                 check(2*val == -h[i][j]*((f[i]-f[j])**2+(g[i]-g[j])**2),
                       "double commutator")
     print("exact: filter identity")
+
+
+def cut_tests():
+    # A common length-one cut with two retained labels. Compare direct
+    # four-spin overlaps with the products after regrouping the labels.
+    d = [Q(3, 5), Q(4, 5)]
+    eye = [[int(i == j) for j in range(4)] for i in range(4)]
+
+    def rotate(pairs):
+        u = [r[:] for r in eye]
+        for i, j in pairs:
+            row_i, row_j = u[i], u[j]
+            u[i] = [d[0]*x-d[1]*y for x, y in zip(row_i, row_j)]
+            u[j] = [d[1]*x+d[0]*y for x, y in zip(row_i, row_j)]
+        check(mm(trp(u), u) == eye, "orthogonal cut truncation")
+        return u
+
+    left = rotate([(0, 3), (0, 1), (1, 2)])
+    right = rotate([(1, 2), (2, 3), (1, 3)])
+    regular = mm(trp(kron(left, eye)), kron(eye, right))
+    total = 0
+    for s in range(2):
+        def X(i, h, a):
+            return d[i]*left[2*a+h][2*i+s]
+
+        def Y(j, l, b):
+            return d[l]*right[2*j+b][2*s+l]
+
+        for arr in X, Y:
+            check(sum(arr(*idx)**2 for idx in product(range(2), repeat=3)) == 1,
+                  "Bessel equality at full rank")
+        for i, h, a, j, l, b in product(range(2), repeat=6):
+            e = regular[8*i+4*s+2*j+b][8*a+4*h+2*s+l]
+            check(d[i]*d[l]*e == X(i, h, a)*Y(j, l, b), "regular end")
+            rev = trp(regular)[8*a+4*i+2*s+j][8*h+4*s+2*l+b]
+            check(d[h]*d[j]*rev == X(h, i, a)*Y(l, j, b), "crossed end")
+            total += 2
+    check(total == 256, "end-overlap count")
+    print("exact: %d weighted end overlaps in the two bracketings" % total)
+
+
+def gram_tests():
+    # At l=0 the unnormalized row has polynomial entries. Expand
+    # by multiplying the affine gates, integrate each Gram entry exactly
+    # on [1/3,2/3], and test all pivots. There is no uniform bound here.
+    for n in (2, 4):
+        size = 1 << n
+        coeff = [[[0]*size for _ in range(size)] for _ in range(n+1)]
+        g0, g1 = gate(1, 0, 0), gate(0, 1, 0)
+        delta = [[x-y for x, y in zip(r, s)] for r, s in zip(g1, g0)]
+        for start, word in product(range(2), range(size)):
+            states = [(start, 0, 0, 1)]
+            for i in range(n):
+                nxt = []
+                for c, u, k, val in states:
+                    for power, g in enumerate((g0, delta)):
+                        for end in range(4):
+                            entry = g[end][2*c+bit(word, i)]
+                            if entry:
+                                nxt.append((end//2, u+(end % 2 << i),
+                                            k+power, val*entry))
+                states = nxt
+            for c, u, k, val in states:
+                if c == start:
+                    coeff[k][u][word] += val
+        check(coeff[0] == row(n, g0), "constant coefficient is the shift")
+        check([[sum(2**(n-k)*a[i][j] for k, a in enumerate(coeff))
+                for j in range(size)] for i in range(size)]
+              == row(n, critical(Q(0), Q(1, 2))), "Gram midpoint row")
+        moments = [Q(2**(i+1)-1, (i+1)*3**i) for i in range(2*n+1)]
+        gram = [[Q(0)]*size for _ in range(size)]
+        for i, a in enumerate(coeff):
+            for j, b in enumerate(coeff):
+                term = mm(trp(a), b)
+                for h, k in product(range(size), repeat=2):
+                    gram[h][k] += moments[i+j]*term[h][k]
+        check(gram == trp(gram), "symmetric Gram matrix")
+        for j in range(size):
+            check(gram[j][j] > 0, "strictly positive integrated pivot")
+            for i in range(j+1, size):
+                multiplier = gram[i][j]/gram[j][j]
+                for k in range(j+1, size):
+                    gram[i][k] -= multiplier*gram[j][k]
+    print("exact: integrated polynomial row Gram matrices at widths 2 and 4")
+
+
+def midpoint_bond_tests():
+    # Positive D<h^2. Check both expansions, the self-dual weights,
+    # the conditional sign rule and the derivative used in the tilt.
+    for D in Q(1, 25), Q(1, 9), Q(1, 6):
+        h = (1-D)/2
+        a = h-D
+        c = 2*(a+D)/(a+2*D)
+        check(a*a-2*D*D == h*h-D > 0, "negative four-spin branch")
+        check(c == 2*(1-D)/(1+D) and 2 < c*c < 4, "circuit range")
+        weights = [[a, 2*D], [2*D, 2*a]]
+        for b, w in product((0, 1), repeat=2):
+            check(D+a*(b+w)+2*D*b*w == [[D, h], [h, 1]][b][w],
+                  "crossed bonds")
+            check(2**(b+w)*weights[1-b][1-w] == 2*weights[b][w],
+                  "simultaneous duality")
+            check(sum(weights[i][j] for i in range(b+1) for j in range(w+1))
+                  == [[a, a+2*D], [a+2*D, 3*a+4*D]][b][w], "spin weights")
+            present = w/c
+            absent = b*((1-w)/c+(1-1/c)*w)
+            check(present+absent == [[0, 1/c], [1/c, 1]][b][w],
+                  "six-vertex conditional expansion")
+        # Four nonperimeter spokes on a 2-by-2 black plaquette square.
+        # The center is the only free black spin. The white dual is a cycle.
+        for spins in product((0, 1), repeat=4):
+            equal = [int(spins[i] == spins[i-1]) for i in range(4)]
+            totals = [0, 0]
+            for bonds in product((0, 1), repeat=4):
+                pair = []
+                for b in (0, 1):
+                    value = Q(1)
+                    for w, opened in zip(equal, bonds):
+                        value *= w/c if opened else b*((1-w)/c+(1-1/c)*w)
+                    totals[b] += value
+                    pair.append(value)
+                # A complete circuit frees the center. A missing edge
+                # forces it to the boundary sign.
+                check(pair[0] == (pair[1] if all(bonds) else 0),
+                      "wired center given white bonds")
+            check(totals[0] == (1/c)**4*all(equal) and
+                  totals[1] == (1/c)**(4-sum(equal)), "free white signs")
+        # Two layer-symmetric edge distributions with common product mean.
+        laws = [[a, 2*D, 2*D, 2*a], [a/2, 2*D, 2*D, 5*a/2]]
+        derivatives, means = [], []
+        for law in laws:
+            z, num, dz, dn = 0, 0, 0, 0
+            for (s, t), mass in zip(product((-1, 1), repeat=2), law):
+                z += mass
+                num += mass*s*t
+                dz += mass*(s+t)
+                dn += mass*s*t*(s+t)
+            derivatives.append((dn*z-num*dz)/z**2)
+            means.append((num/z, dz/z))
+        check(means[0][0] == means[1][0] < 1 and
+              derivatives[1]-derivatives[0] ==
+              (1-means[0][0])*(means[1][1]-means[0][1]) != 0,
+              "tilted product derivative")
+    print("exact: crossed bonds, six-vertex sign expansion and local tilt")
+
+
+def defect_tests():
+    # With m=5, beta=3i and alpha=2, the alternating sum controls mixing.
+    m, alpha = Q(5), Q(2)
+    for profile, spectrum, coefficient in (
+            ([1], (8, 2), Q(8)), ([Q(1, 2)]*2, (5, 5), Q(25, 8)),
+            ([4, -1], (30, 0), Q(225, 2)), ([-1], (-2, -8), None)):
+        diag = m*sum(profile)
+        mix = 3*abs(sum((-1)**i*c for i, c in enumerate(profile)))
+        upper, lower = spectrum
+        check(upper+lower == 2*diag and upper*lower == diag**2-mix**2,
+              "two-channel trace and determinant")
+        check((upper**2/(4*alpha) if upper > 0 else None) == coefficient,
+              "quadratic coefficient")
+    # A vanishing leading value does not decide the exact root test.
+    for sign in (-1, 0, 1):
+        t = Q(1, 10)
+        r = sign*t*t/(2-t)  # alpha=1, mu(r)=sign*t+r
+        check(2*r == t*(sign*t+r) and (0 < r < 1) == (sign > 0),
+              "strict threshold and singular leading matrix")
+    print("exact: bond profiles and singular threshold tests")
+
+
+def dispersion_tests():
+    # Theta constants at nome exp(-gamma); use the complementary nome
+    # for the bound-pair factor. Compute the phase from the Fourier sum.
+    def theta2(q):
+        return 2*fsum(q**((n+.5)**2) for n in range(50))
+
+    def theta3(q):
+        return 1+2*fsum(q**(n*n) for n in range(1, 50))
+
+    def theta4(q, v):
+        return 1+2*fsum((-1)**n*q**(n*n)*cos(2*n*v) for n in range(1, 50))
+
+    def sn(q, v):
+        theta1 = 2*fsum((-1)**n*q**((n+.5)**2)*sin((2*n+1)*v)
+                         for n in range(50))
+        return theta3(q)*theta1/(theta2(q)*theta4(q, v))
+
+    for gamma in (1., 1.6, 2., 3.):
+        q = exp(-gamma)
+        K = pi*theta3(q)**2/2
+        kappa = (theta2(q)/theta3(q))**2
+        kp = (theta4(q, 0)/theta3(q))**2
+        near(kp**2+kappa**2, 1)
+        # s=1, so m=2M and the bulk gap is 2D_*.
+        m = 4*K*kp/pi
+        # Differentiate the Fourier series at v=pi/2, where p'=m/2.
+        curvature = -16*fsum((-1)**j*j*j/cosh(j*gamma) for j in range(1, 120))
+        near(curvature/(2*(m/2)**2), m*kappa**2/(2*kp**2))
+        for period in range(1, 9):
+            for theta in (0, 1):  # multiples of pi
+                roots = sum((theta+2*j) % period == 0 for j in range(period))
+                order = 2*roots
+                expected = (2 if period % 2 else (4 if theta == 0 else 0))
+                check(order == expected, "folded determinant order")
+        for v in (0., .27, pi/2, 2.5, pi):
+            p = pi/2+v+fsum(sin(2*j*v)/(j*cosh(j*gamma)) for j in range(1, 120))
+            e = 2+4*fsum(cos(2*j*v)/cosh(j*gamma) for j in range(1, 120))
+            near(e, m*sqrt(1+(kappa*sin(p)/kp)**2))
+            if v == pi/2:
+                near(p, pi)
+                near(e, m)
+        for d in (.4*gamma, .9*gamma, gamma, 2*gamma, float("inf")):
+            a = min(gamma/2, d/2)
+            gap = 2*(2+4*fsum((-1)**j*(exp(-2*j*a)+exp(-2*j*(gamma-a))) /
+                              (1+exp(-2*j*gamma)) for j in range(1, 320)))
+            ratio = sn(exp(-pi*pi/gamma), pi*d/(2*gamma)) if d < gamma else 1
+            near(gap, 2*m*ratio)
+            if d < gamma:
+                check(0 < gap < 2*m, "isolated pair")
+                # Integrate B_gamma(d/2,v) on the two phase arcs.
+                def phase(v):
+                    return 2*v+2*fsum(sin(2*j*v)*(exp(-j*d)+exp(-j*(2*gamma-d))) /
+                                      (j*(1+exp(-2*j*gamma))) for j in range(1, 120))
+                near(phase(pi/2), pi)
+                near(phase(pi), 2*pi)
+                check(0 < phase(.7) < pi < phase(pi-.7) < 2*pi, "pair phase arcs")
+            else:
+                near(gap, 2*m)
+    for u, l, velocity in [(-1, 0, 2*pi), (-.5, pi/6, 3*sqrt(3)), (0, pi/4, 4)]:
+        b = l/sin(2*l) if l else .5
+        near(-cos(2*l), u)
+        near(pi/b, velocity)
+    print("numeric: Jacobi dispersion, both bulk thresholds and critical velocities")
 
 
 def ell_E(t, P):
@@ -543,6 +836,7 @@ def massive_tests():
                 +f(exp(-4*(2*j-1)*y+2*y))-f(exp(-4*(2*j-1)*y-2*y)))
                 for j in range(1, 40))
             near(2*energy(y, g, pi/2), 4*(Z-2*c0))
+    check(count == 144, "scale test count")
     print("numeric: %d scale differences, strip deficits, packet kernel, free scale" % count)
 
 
@@ -620,7 +914,22 @@ def auxiliary_test():
                     size = max(max(map(abs, lhs)), max(map(abs, rhs)))
                     check(size > 1e-30 and max(abs(x-z) for x, z in zip(lhs, rhs))
                           < 3e-9*size, ("height column", P, y, t, n, p, steps))
+                    # Shifting the argument by P acts by total XZ up to
+                    # a common scalar. The i*pi shift acts by total Z.
+                    flip = (1 << n)-1
+                    for shift in (P, 1j*pi):
+                        shifted = vec(t+shift)
+                        factor = exp(n*(P/2+t.real-y/2)) if shift == P else 1
+                        expected = [(-1)**bin(i).count("1")*factor*
+                                    center[flip ^ i if shift == P else i]
+                                    for i in range(1 << n)]
+                        j = max(range(1 << n), key=lambda i: abs(expected[i]))
+                        phase = shifted[j]/expected[j]
+                        near(abs(phase), 1, 3e-9)
+                        check(max(abs(x-phase*z) for x, z in zip(shifted, expected))
+                              <= 3e-9*abs(expected[j]), "height-word shift")
                     tested += 1
+    check(tested == 672, "height-column count")
     print("numeric: %d original-row height columns with both seams" % tested)
 
 
@@ -655,10 +964,16 @@ if __name__ == "__main__":
     loop_check(2, 4)
     loop_check(4, 4)
     orbit_tests()
+    classification_tests()
     projection_tests()
     elimination()
     tightness_tests()
-    correction_and_localization()
+    correction_tests()
+    cut_tests()
+    gram_tests()
+    midpoint_bond_tests()
+    defect_tests()
+    dispersion_tests()
     edge_products()
     massive_tests()
     critical_normalization()

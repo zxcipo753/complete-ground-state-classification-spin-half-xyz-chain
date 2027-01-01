@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint when using the results or the accompanying verification program."
 type: software
 title: "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain"
-version: "1.1.1"
+version: "1.2.0"
 date-released: "2026-12-30"
 authors:
   - given-names: Qian
@@ -24,9 +24,10 @@ keywords:
   - kink states
   - interface pinning
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Complete Classification of Locally Stable Ground States and GNS Spectral Gaps for the Two-Sided Spin-Half XYZ Chain"
   year: 2026
+  notes: "First released December 30, 2026; revised January 1, 2027."
   authors:
     - given-names: Qian
       family-names: Peng
